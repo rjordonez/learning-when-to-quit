@@ -1,0 +1,308 @@
+%%%%%%%% CSCI 467 PROJECT MIDTERM REPORT %%%%%%%%%%%%%%%%%
+
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+\usepackage[accepted]{icml2021}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{Learning When to Quit: Usage-Aware Power Management for macOS Applications\\
+(Midterm Report)}
+
+\begin{icmlauthorlist}
+\icmlauthor{Pranet Jagtap}{}
+\icmlauthor{Rex Ordonez}{}
+\end{icmlauthorlist}
+
+\vskip 0.3in
+]
+
+% Lines starting with "% TODO" are things only you can fill in.
+
+\section{Introduction}
+Laptop users routinely leave many applications open for hours or days, and idle apps keep
+consuming CPU, GPU and memory in the background. Quitting them saves battery, but quitting an
+app the user is about to return to costs a relaunch and possibly lost state. Our project
+builds a usage-aware power manager: at each decision time $t$, for each open app $a$, a classifier
+predicts $p_{a,t} = P(a \text{ is brought to the foreground within the next } H = 30 \text{ min})$,
+and a simple policy quits apps with $p_{a,t} < \tau$ whose energy impact is high.
+
+% TODO: address the feedback you received on the proposal here.
+
+\textbf{Change since the proposal.} Our plan relied on logs from our own Macs. We have not yet
+collected these logs, so all results in this report use the two public datasets the proposal
+listed for the usage-prediction component: LSApp \citep{aliannejadi2021} as our main benchmark
+and the Tsinghua App Usage dataset \citep{yu2018} as a second one. We have written the macOS
+logger (Section~\ref{sec:data}) and are starting data collection now; the energy-based evaluation
+on our own machines moves to the final report.
+
+\textbf{Progress.} We built the full prediction pipeline with three baselines and three learned
+models (Naive Bayes, logistic regression, boosted trees). On LSApp, our engineered L2-regularized
+logistic regression reaches a test PR-AUC of 0.574 versus 0.468 for the ``quit if idle for $T$
+minutes'' rule, and at a fixed 5\% regret rate it would close 75\% of the apps that are not
+reused, versus 54\% for that rule. The learned models also beat every heuristic on Tsinghua.
+
+\section{Related Work}
+Android's Adaptive Battery uses a neural network to predict which apps a user will open in the
+next few hours and restricts background work for the rest \citep{deepmind2018}; its main
+challenges were keeping inference cheap on-device and justifying ML over heuristics. Apple's App
+Nap \citep{apple2014} throttles apps with hidden windows but is not personalized.
+Next-app prediction on phones shows that time of day and the previously used app are strong
+signals \citep{shin2012}; \citet{parate2013} predict the next app to prefetch its content,
+the mirror image of our task; \citet{baezayates2015} combine engineered and session features
+for personalized next-app classification; and \citet{aliannejadi2021} use neural sequence models
+on LSApp. Common challenges are cold start, sparse per-user data and heavy dependence on the last
+few apps used. This work targets phones and ranking accuracy, not an energy/regret trade-off.
+
+\section{Dataset and Evaluation}\label{sec:data}
+\textbf{LSApp.} LSApp \citep{aliannejadi2021} contains 3.66M app events (open, close,
+interaction) from 292 Android users and 87 apps. We use only \emph{Opened} events as foreground
+usage, merging re-opens of the same app less than one minute apart.
+
+\textbf{From events to examples.} Android logs have no list of running apps, so we treat every app
+opened in the previous 24 hours as ``open'' (still in the recents list). Decision times are every
+10 minutes while the user is active (some app opened in the previous 60 minutes); the first day of
+each user is used only as history. Each (app, decision time) pair is an example, labeled positive
+if the app is opened in $(t, t+30]$ minutes. All features use only events up to $t$.
+
+\textbf{Splits.} Because usage changes over time we split chronologically within each user, as
+planned in the proposal. LSApp users have a median of only about 5 days of data, so instead of
+``last week = test'' we use the first 70\% of each user's time span for training, the next 15\%
+for development and the last 15\% for test. We keep the 108 users with at least 7 days and 200
+app opens. Table~\ref{tab:data} gives the statistics.
+
+\textbf{Tsinghua App Usage.} This dataset \citep{yu2018} has 4.17M network-traffic records from
+871 users and 1,696 apps over one week. Because it logs traffic rather than app launches, we
+count an app as ``opened'' when it sends traffic after at least 5 quiet minutes, giving 532K
+opens. Background syncing also creates such bursts, so these labels are noisier than LSApp's.
+With only one week of data we require 5 days (instead of 7) and 200 opens, which leaves 582
+users; to fit in memory we use a random 200 of them. The same example construction and split
+gives 2.41M/588K/617K train/dev/test examples, of which 10.1\%/11.1\%/10.7\% are positive.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Split & Examples & Positive & Negative & Users \\
+\midrule
+Train & 1,054,188 & 163,040 (15.5\%) & 891,148 & 108 \\
+Dev   &   226,243 &  35,758 (15.8\%) & 190,485 &  95 \\
+Test  &   256,328 &  40,924 (16.0\%) & 215,404 & 108 \\
+\bottomrule
+\end{tabular}
+\caption{LSApp-derived dataset. Some users have no active decision times in their dev window.}
+\label{tab:data}
+\end{table}
+
+\textbf{Our own data.} We wrote a macOS logger that records every change of frontmost app with
+its timestamp and, every 60 seconds, each running app's CPU usage and Energy Impact (from
+\texttt{top}), battery state (\texttt{pmset}) and whether audio is playing.
+% TODO: say when you started running it and how much data you have by the final report.
+
+\textbf{Metrics.} Positives are a minority, so accuracy would be misleading. We report area under
+the precision--recall curve (PR-AUC; a random scorer gets the positive rate, about 0.16 on LSApp)
+and F1 on the ``reused'' class with the threshold chosen on dev. Neither dataset has energy data,
+so we replace energy saved with a policy proxy: we choose the threshold $\tau$ on dev so that 5\%
+of quit apps are reopened within 30 minutes (the \emph{regret rate}), then report on test the
+fraction of not-reused apps that the policy closes. Higher is better.
+
+\section{Methods}
+\textbf{Baselines.} (1) \emph{Recency rule}: quit any app idle longer than $T$ minutes; its score
+is $-$(minutes since last use), and sweeping $T$ traces its curve. (2) \emph{Most frequently used}:
+keep the apps opened most often in the last 24 hours (ties broken by 7-day count).
+(3) \emph{Small logistic regression} on three features: log minutes since last use, log opens in
+the last 24h, and hour of day (as $\sin$/$\cos$), standardized, with class-balanced weights.
+
+\textbf{Features.} For each (app, time) we compute: minutes since the app's last use; its opens
+in the last 1 hour, 24 hours and 7 days; its share of the user's past opens; its share of past
+opens during the current hour of day; the fraction of earlier days it was used; the most recently
+opened app (proxy for the frontmost app), whether it is that app, and the fraction of past
+switches out of that app that went to this app; minutes since any app was opened; hour; day of week.
+
+\textbf{Method 1: Naive Bayes.} We bucket every feature (recency into $<$5, 5--30, 30--120,
+120--360, 360--1440 minutes; counts into 0, 1, 2--3, 4--7, 8--15, 16+; shares into six
+ranges) and fit a categorical Naive Bayes model with Laplace smoothing $\alpha$. The score is the
+log-odds $\log P(y{=}1\mid x) - \log P(y{=}0\mid x)$.
+
+\textbf{Method 2: L2-regularized logistic regression with engineered features.}
+Inputs are the log-transformed counts and shares (standardized), plus one-hot recency bucket,
+hour, day of week, app identity and last-app identity, and three interaction one-hots that a
+linear model cannot learn on its own: app $\times$ 4-hour block, app $\times$ last app
+(``after Messenger I go back to Chrome''), and app $\times$ recency bucket (some apps are reopened
+within minutes, others daily). Categories seen fewer than 20 times in training are merged,
+giving 3,753 features on LSApp (35,832 on Tsinghua). We train with L-BFGS and class-balanced weights.
+
+\textbf{Method 3: Gradient-boosted trees.} As a non-linear reference we train scikit-learn's
+histogram gradient-boosted trees (in the spirit of LightGBM \citep{ke2017}) on the raw numeric
+features plus hour, day of week, and app and last-app identity as native categorical features
+(the 254 most common apps; the rest share one ``other'' category), with no hand-made buckets or
+interactions. We use 300 boosting rounds and class-balanced weights.
+
+\textbf{Hyperparameters.} We choose $C$ (inverse L2 strength), Naive Bayes $\alpha$, and the trees'
+learning rate and leaves per tree by dev PR-AUC (Table~\ref{tab:hp}). Decision thresholds
+(best-F1 threshold and the 5\%-regret $\tau$) are also set on dev only.
+
+\section{Experiments}
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Method & Dev & Test & Test & Idle closed \\
+       & PR-AUC & PR-AUC & F1 & @5\% regret \\
+\midrule
+Recency rule            & .469 & .468 & .494 & 54.5\% \\
+Most freq.\ used        & .427 & .427 & .462 & 46.4\% \\
+LR (3 features)         & .540 & .537 & .529 & 67.8\% \\
+\midrule
+Naive Bayes             & .531 & .534 & .531 & 70.8\% \\
+LR (engineered)         & .573 & .574 & .551 & \textbf{75.3\%} \\
+\quad w/o interactions  & .567 & .567 & .551 & 74.6\% \\
+Boosted trees           & \textbf{.581} & \textbf{.583} & \textbf{.557} & 75.2\% \\
+\bottomrule
+\end{tabular}
+\caption{LSApp results. Realized test regret was 5.0--5.2\% for every method.}
+\label{tab:main}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Method & Dev & Test & Test & Idle closed \\
+       & PR-AUC & PR-AUC & F1 & @5\% regret \\
+\midrule
+Recency rule            & .338 & .324 & .413 & 81.6\% \\
+Most freq.\ used        & .404 & .381 & .410 & 76.1\% \\
+LR (3 features)         & .486 & .472 & .478 & 86.5\% \\
+\midrule
+Naive Bayes             & .433 & .422 & .434 & 74.1\% \\
+LR (engineered)         & .517 & .497 & \textbf{.493} & \textbf{89.6\%} \\
+\quad w/o interactions  & .509 & .489 & .487 & 89.3\% \\
+Boosted trees           & \textbf{.526} & \textbf{.504} & .492 & 89.0\% \\
+\bottomrule
+\end{tabular}
+\caption{Tsinghua results (200 users). Realized test regret was 4.6--5.2\%, except 3.5\% for
+Naive Bayes.}
+\label{tab:tsinghua}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+\toprule
+LR (engineered), $C$ & 0.001 & \textbf{0.01} & 0.1 & 1 \\
+Dev PR-AUC & .571 & \textbf{.573} & .570 & .567 \\
+\midrule
+Naive Bayes, $\alpha$ & \textbf{0.01} & 0.1 & 1 & 10 \\
+Dev PR-AUC & \textbf{.5309} & .5309 & .5309 & .5309 \\
+\midrule
+Trees, (lr, leaves) & (.1, 31) & (.1, 63) & \textbf{(.05, 63)} & (.1, 127) \\
+Dev PR-AUC & .579 & .578 & \textbf{.581} & .575 \\
+\bottomrule
+\end{tabular}
+\caption{Dev-set hyperparameter selection on LSApp. On Tsinghua the selected settings were
+$C{=}0.01$, $\alpha{=}10$ and trees $(.05, 63)$.}
+\label{tab:hp}
+\end{table}
+
+\begin{figure}[t]
+\centering
+{\small (a) LSApp}\\[2pt]
+\includegraphics[width=\columnwidth]{curves.pdf}\\[4pt]
+{\small (b) Tsinghua}\\[2pt]
+\includegraphics[width=\columnwidth]{curves_tsinghua.pdf}
+\caption{Test-set curves for (a) LSApp and (b) Tsinghua. Left: precision--recall. Right:
+fraction of not-reused apps closed versus regret rate as the quit threshold varies; the dotted
+line marks 5\% regret.}
+\label{fig:curves}
+\end{figure}
+
+\textbf{LSApp.} Table~\ref{tab:main} and Figure~\ref{fig:curves}a show a clear ordering. The
+most-frequently-used heuristic is worst: an app used often today can still be finished for the next
+half hour. Combining recency, frequency and hour in a 3-feature LR already gains 7 PR-AUC points
+over the recency rule, because recency alone cannot tell a habitual app idle for 40 minutes from a
+one-off app idle for 40 minutes. The engineered LR closes the most not-reused apps at 5\% regret
+(75.3\% versus 54.5\% for the recency rule); its interaction features add only +0.007 PR-AUC.
+Boosted trees, which learn interactions on their own, get the best PR-AUC (0.583) and F1 but close
+the same share of idle apps (75.2\%), so the engineered LR captures most of what the trees find.
+The learned models differ far less from each other than from the heuristics.
+
+\textbf{Tsinghua.} The same ordering of learned models over heuristics holds
+(Table~\ref{tab:tsinghua}, Figure~\ref{fig:curves}b): boosted trees and the engineered LR reach test PR-AUC 0.504 and 0.497,
+versus 0.381 for the best heuristic. Two things differ. First, most-frequently-used beats the
+recency rule, likely because apps that sync constantly look both frequent and recent in a traffic
+log; the recency rule's precision collapses to about 0.45 even at low recall (Figure~\ref{fig:curves}b). Second, Naive Bayes falls well behind the small LR, and its dev-tuned threshold transfers
+poorly to test (3.5\% realized regret). Idle-closed rates are higher for every method than on LSApp
+because many apps in the traffic log are rarely reused, which makes them easy to close.
+
+\textbf{Inference cost.} Scoring all open apps at one decision time takes 1.2--1.6\,ms for the
+small LR and Naive Bayes, 8.0\,ms for the trees and 18.3\,ms for the engineered LR on LSApp (median
+11 apps, shared 2-core machine). On Tsinghua (26 apps, 35K features) the engineered LR's one-hot
+feature construction grows to 0.86\,s while the trees take 11.5\,ms. All are acceptable once per
+minute, but the trees scale better.
+
+\textbf{Cross-user generalization.} We trained the engineered LR on 81 LSApp users and tested on
+the test period of the 27 held-out users. PR-AUC drops from 0.577 (seen users) to 0.556 (unseen
+users), so most of the model transfers across users through its history features, and
+personalization adds a modest amount. The same test on Tsinghua (150 training users, 50 held out)
+shows a much larger drop, from 0.519 to 0.365, so with only a week of noisier data per user,
+learning each user's own patterns matters far more. This supports our plan to compare per-user
+and pooled models on our own logs.
+
+\section{Discussion}
+% TODO: Look through results/dev_error_sample.csv yourselves and rewrite this section in your
+% own words, adding 2-3 concrete example errors. The patterns below come from the aggregate
+% statistics printed by error_analysis.py (LSApp dev set).
+We took a random sample of 60 LSApp dev-set errors of the engineered LR (at its best-F1 threshold)
+and computed error rates by slice. Three patterns stand out.
+
+\textbf{(1) Recently used apps that the user is done with.} False positives concentrate on apps
+used in the last 30 minutes: 30\% of examples idle $<$5 minutes are false positives, and 73\% of
+negatives where the app is the most recently opened one are wrongly predicted as reused. The model
+only knows ``this app was just used'' and cannot tell whether the user finished a task or put the
+phone down. These are the cheap errors (we keep an app open a bit longer), but they limit how much
+energy can be saved.
+
+\textbf{(2) Externally triggered reuse.} The costly errors are false negatives on apps that come
+back because of something outside the log: we miss 68\% of Gmail reuses, 50\% of Contacts reuses,
+and in-call/phone apps appear repeatedly in the sample. A new email or an incoming call makes these
+reopenings unpredictable from usage history alone.
+
+\textbf{(3) Unusual times.} When an app had never been used at the current hour of day, the model
+misses 96\% of its reuses (vs.\ 38\% otherwise). Per-user dev PR-AUC also varies widely
+(0.24--0.93, median 0.52), so some users are far more predictable than others.
+
+\textbf{Planned improvements.} (a) A sequence model, such as a small GRU over
+the last $k$ app switches, to capture session context (how long the current burst has lasted,
+whether the user just switched away) that our current models with fixed features cannot.
+(b) Signals for external triggers: on macOS we can log notification arrivals and whether an app
+shows a Dock badge, which directly targets pattern (2). (c) Per-user calibration of $\tau$ (or a
+per-user bias term) so that unpredictable users get a more conservative policy.
+
+\section{Conclusion}
+We have a working pipeline on two public datasets with chronological per-user splits, three
+baselines and three learned models. On LSApp, the engineered logistic regression beats the
+strongest heuristic by 10 PR-AUC points and would close 75\% of not-reused apps at a 5\% regret
+rate; boosted trees match it on the policy metric. By the final report we will (1) collect our own
+macOS data with energy measurements and evaluate the energy-vs-regret trade-off on it, (2) add a
+sequence model (a small GRU over recent app switches) as our new method, and (3) add notification
+features and per-user calibration motivated by our error analysis.
+
+\bibliography{main}
+\bibliographystyle{icml2021}
+
+\end{document}

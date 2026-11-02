@@ -1,0 +1,17 @@
+method,hparam,value,dev_prauc
+LR (3 features),C,0.01,0.4860339418022499
+LR (3 features),C,0.1,0.4860334567931055
+LR (3 features),C,1.0,0.486033406634893
+LR (3 features),C,10.0,0.48603340404460055
+Naive Bayes,alpha,0.01,0.4293315814770735
+Naive Bayes,alpha,0.1,0.42992837720144655
+Naive Bayes,alpha,1.0,0.43091574901416024
+Naive Bayes,alpha,10.0,0.4328112977282377
+LR (engineered),C,0.001,0.5169996980379572
+LR (engineered),C,0.01,0.5173945072765607
+LR (engineered),C,0.1,0.5056658855320044
+LR (engineered),C,1.0,0.4868732298726963
+Gradient-boosted trees,"lr=0.1,leaves=31",31.0,0.5195901461609523
+Gradient-boosted trees,"lr=0.1,leaves=63",63.0,0.5150540635892172
+Gradient-boosted trees,"lr=0.05,leaves=63",63.0,0.525881725197303
+Gradient-boosted trees,"lr=0.1,leaves=127",127.0,0.5094497768042816

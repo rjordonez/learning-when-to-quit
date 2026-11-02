@@ -1,0 +1,23 @@
+# Datasets (download per README) and intermediate files
+data/
+LSApp/
+tsinghua/
+*.parquet
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# macOS
+.DS_Store

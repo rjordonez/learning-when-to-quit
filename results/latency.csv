@@ -1,0 +1,6 @@
+method,ms_per_decision,apps_per_decision
+Recency rule,0.03547011999974832,11
+LR (3 features),1.1970164233328735,11
+Naive Bayes,1.5666680599997562,11
+LR (engineered),18.30175211000096,11
+Boosted trees,8.047846896667275,11
