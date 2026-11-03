@@ -39,18 +39,19 @@ and a simple policy quits apps with $p_{a,t} < \tau$ whose energy impact is high
 
 % TODO: address the feedback you received on the proposal here.
 
-\textbf{Change since the proposal.} Our plan relied on logs from our own Macs. We have not yet
-collected these logs, so all results in this report use the two public datasets the proposal
-listed for the usage-prediction component: LSApp \citep{aliannejadi2021} as our main benchmark
-and the Tsinghua App Usage dataset \citep{yu2018} as a second one. We have written the macOS
-logger (Section~\ref{sec:data}) and are starting data collection now; the energy-based evaluation
-on our own machines moves to the final report.
+\textbf{Change since the proposal.} Instead of running a new logger for four weeks, we extracted
+the history macOS already keeps on both of our Macs: one month (Oct 2--Nov 1, 2026) of foreground
+app sessions from the Screen Time database and per-app energy from the system power log, which
+only covers the last 7--10 days. We also report results on the two public datasets the proposal
+listed, LSApp \citep{aliannejadi2021} and Tsinghua App Usage \citep{yu2018}.
 
 \textbf{Progress.} We built the full prediction pipeline with three baselines and three learned
 models (Naive Bayes, logistic regression, boosted trees). On LSApp, our engineered L2-regularized
 logistic regression reaches a test PR-AUC of 0.574 versus 0.468 for the ``quit if idle for $T$
 minutes'' rule, and at a fixed 5\% regret rate it would close 75\% of the apps that are not
 reused, versus 54\% for that rule. The learned models also beat every heuristic on Tsinghua.
+On our own Macs, the same model would save 52\% of the energy used by open apps that are not
+reopened, at 4.4\% regret, versus 34\% for the recency rule (at 6.7\% regret).
 
 \section{Related Work}
 Android's Adaptive Battery uses a neural network to predict which apps a user will open in the
@@ -105,17 +106,22 @@ Test  &   256,328 &  40,924 (16.0\%) & 215,404 & 108 \\
 \label{tab:data}
 \end{table}
 
-\textbf{Our own data.} We wrote a macOS logger that records every change of frontmost app with
-its timestamp and, every 60 seconds, each running app's CPU usage and Energy Impact (from
-\texttt{top}), battery state (\texttt{pmset}) and whether audio is playing.
-% TODO: say when you started running it and how much data you have by the final report.
+\textbf{Our Mac data.} Screen Time records each foreground app session (bundle ID, start, end);
+Mac 1 has 3,884 sessions over 43 apps and Mac 2 has 10,376 over 31 apps. We use session starts as
+``opened'' events (in local time) and build examples exactly as for LSApp; Screen Time does not list
+running apps either, so the same 24-hour candidate rule applies. The power log gives each app's
+energy per $\sim$5-minute interval, with identifying fields (URLs, device and user names) removed.
+The same chronological split gives 17,480/5,504/3,505 train/dev/test examples, of which
+20.7\%/23.8\%/24.1\% are positive; 2,651 test examples fall inside the power-log window.
 
 \textbf{Metrics.} Positives are a minority, so accuracy would be misleading. We report area under
 the precision--recall curve (PR-AUC; a random scorer gets the positive rate, about 0.16 on LSApp)
-and F1 on the ``reused'' class with the threshold chosen on dev. Neither dataset has energy data,
-so we replace energy saved with a policy proxy: we choose the threshold $\tau$ on dev so that 5\%
-of quit apps are reopened within 30 minutes (the \emph{regret rate}), then report on test the
-fraction of not-reused apps that the policy closes. Higher is better.
+and F1 on the ``reused'' class with the threshold chosen on dev. For the quit policy we choose
+$\tau$ on dev so that 5\% of quit apps are reopened within 30 minutes (the \emph{regret rate}).
+On the phone data, which has no energy, we report the fraction of not-reused apps closed. On our
+Macs we report the proposal's headline metric: the share of energy used by not-reused apps until
+the next decision (10 minutes) that the policy would save. We count no saving for quits that are
+reopened, so this is conservative.
 
 \section{Methods}
 \textbf{Baselines.} (1) \emph{Recency rule}: quit any app idle longer than $T$ minutes; its score
@@ -249,19 +255,48 @@ log; the recency rule's precision collapses to about 0.45 even at low recall (Fi
 poorly to test (3.5\% realized regret). Idle-closed rates are higher for every method than on LSApp
 because many apps in the traffic log are rarely reused, which makes them easy to close.
 
-\textbf{Inference cost.} Scoring all open apps at one decision time takes 1.2--1.6\,ms for the
-small LR and Naive Bayes, 8.0\,ms for the trees and 18.3\,ms for the engineered LR on LSApp (median
-11 apps, shared 2-core machine). On Tsinghua (26 apps, 35K features) the engineered LR's one-hot
-feature construction grows to 0.86\,s while the trees take 11.5\,ms. All are acceptable once per
-minute, but the trees scale better.
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Method & Test & Test & Test & Idle energy \\
+       & PR-AUC & F1 & regret & saved \\
+\midrule
+Recency rule            & .718 & .666 & 6.7\% & 33.5\% \\
+Most freq.\ used        & .485 & .509 & 8.9\% & 1.4\% \\
+LR (3 features)         & .737 & .665 & 6.0\% & 32.7\% \\
+\midrule
+Naive Bayes             & .677 & .618 & 4.2\% & 50.6\% \\
+LR (engineered)         & \textbf{.771} & \textbf{.683} & 4.4\% & \textbf{52.1\%} \\
+Boosted trees           & .724 & .658 & 5.8\% & 34.9\% \\
+\bottomrule
+\end{tabular}
+\caption{Our two Macs. Regret and energy use the 2,651 test examples with power-log coverage, with
+$\tau$ set on dev for 5\% regret.}
+\label{tab:mac}
+\end{table}
 
-\textbf{Cross-user generalization.} We trained the engineered LR on 81 LSApp users and tested on
-the test period of the 27 held-out users. PR-AUC drops from 0.577 (seen users) to 0.556 (unseen
-users), so most of the model transfers across users through its history features, and
-personalization adds a modest amount. The same test on Tsinghua (150 training users, 50 held out)
-shows a much larger drop, from 0.519 to 0.365, so with only a week of noisier data per user,
-learning each user's own patterns matters far more. This supports our plan to compare per-user
-and pooled models on our own logs.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{curves_mac.pdf}
+\caption{Our Macs, test set. Right: share of not-reused apps' energy saved versus regret.}
+\label{fig:mac}
+\end{figure}
+
+\textbf{Our Macs.} With only 17K training examples the picture changes (Table~\ref{tab:mac},
+Figure~\ref{fig:mac}): the recency rule is strong (PR-AUC 0.718) and boosted trees overfit
+(0.724), while the engineered LR is best (0.771). It saves 52\% of not-reused apps' energy at 4.4\%
+test regret, versus 34\% for the recency rule, which also misses its regret target (6.7\%).
+Two caveats: savings differ greatly between the Macs (76\% vs.\ 17\%), and not-reused apps account
+for only 17\% of open apps' energy in these windows, so the saving on total app energy is smaller.
+The test window is about five days, so these numbers are noisy.
+
+\textbf{Cross-user generalization.} On LSApp, a model trained on 81 users loses little on 27
+unseen users (PR-AUC 0.577 vs.\ 0.556); on Tsinghua the drop is larger (0.519 to 0.365). On our
+Macs we ran the proposal's test: for each Mac, a model trained only on that Mac, only on the other
+Mac, or on both gets PR-AUC 0.650/0.645/0.655 (Mac 1) and 0.793/0.787/0.796 (Mac 2), so our two
+usage patterns transfer almost fully. Scoring one decision takes 1--18\,ms for every model.
 
 \section{Discussion}
 % TODO: Look through results/dev_error_sample.csv yourselves and rewrite this section in your
@@ -294,13 +329,13 @@ shows a Dock badge, which directly targets pattern (2). (c) Per-user calibration
 per-user bias term) so that unpredictable users get a more conservative policy.
 
 \section{Conclusion}
-We have a working pipeline on two public datasets with chronological per-user splits, three
-baselines and three learned models. On LSApp, the engineered logistic regression beats the
-strongest heuristic by 10 PR-AUC points and would close 75\% of not-reused apps at a 5\% regret
-rate; boosted trees match it on the policy metric. By the final report we will (1) collect our own
-macOS data with energy measurements and evaluate the energy-vs-regret trade-off on it, (2) add a
-sequence model (a small GRU over recent app switches) as our new method, and (3) add notification
-features and per-user calibration motivated by our error analysis.
+We have a working pipeline on two public datasets and a month of our own Mac data, with
+chronological per-user splits, three baselines and three learned models. The engineered logistic
+regression beats the recency rule on every dataset and, on our Macs, would save 52\% of idle apps'
+energy at under 5\% regret. By the final report we will (1) keep extracting Mac data so the
+power-log window covers more days, (2) add a sequence model (a small GRU over recent app switches)
+as our new method, and (3) add notification features and per-user calibration motivated by our
+error analysis.
 
 \bibliography{main}
 \bibliographystyle{icml2021}

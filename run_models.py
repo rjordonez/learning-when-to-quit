@@ -45,7 +45,10 @@ def quit_stats(y, s, tau):
     idle_closed = (q & (y == 0)).sum() / max((y == 0).sum(), 1)
     return regret, idle_closed
 
+all_dev, all_test = {}, {}
+
 def evaluate(name, s_dev, s_test, rows):
+    all_dev[name.strip()], all_test[name.strip()] = np.asarray(s_dev), np.asarray(s_test)
     y_d, y_t = dv.y.values, te.y.values
     th = best_f1_threshold(y_d, s_dev)
     tau = regret_threshold(y_d, s_dev, 0.05)
@@ -207,17 +210,27 @@ print(lat_df, flush=True)
 
 # ---------------- cross-user generalization ----------------
 users = np.array(sorted(df.user.unique()))
-rng = np.random.default_rng(0)
-held = set(rng.choice(users, size=len(users) // 4, replace=False))
-tr_seen = tr[~tr.user.isin(held)]
-te_held = te[te.user.isin(held)]
-te_seen = te[~te.user.isin(held)]
-mx = LogisticRegression(C=best[2], class_weight="balanced", max_iter=2000).fit(feat(tr_seen), tr_seen.y)
-cross = dict(
-    held_users=len(held),
-    prauc_test_seen_users=average_precision_score(te_seen.y, mx.decision_function(feat(te_seen))),
-    prauc_test_unseen_users=average_precision_score(te_held.y, mx.decision_function(feat(te_held))),
-)
+if len(users) >= 8:
+    rng = np.random.default_rng(0)
+    held = set(rng.choice(users, size=len(users) // 4, replace=False))
+    tr_seen = tr[~tr.user.isin(held)]
+    te_held = te[te.user.isin(held)]
+    te_seen = te[~te.user.isin(held)]
+    mx = LogisticRegression(C=best[2], class_weight="balanced", max_iter=2000).fit(feat(tr_seen), tr_seen.y)
+    cross = dict(
+        held_users=len(held),
+        prauc_test_seen_users=average_precision_score(te_seen.y, mx.decision_function(feat(te_seen))),
+        prauc_test_unseen_users=average_precision_score(te_held.y, mx.decision_function(feat(te_held))),
+    )
+else:
+    # few users (our two Macs): for each user, compare a model trained on their own data,
+    # on the other user(s) only, and on everyone pooled - all tested on that user's test period
+    cross = {}
+    fit = lambda d: LogisticRegression(C=best[2], class_weight="balanced", max_iter=2000).fit(feat(d), d.y)
+    for u in users:
+        tu = te[te.user == u]
+        for kind, d in [("own", tr[tr.user == u]), ("other", tr[tr.user != u]), ("pooled", tr)]:
+            cross[f"user{u}_{kind}"] = average_precision_score(tu.y, fit(d).decision_function(feat(tu)))
 print("cross-user", cross, flush=True)
 
 # ---------------- save ----------------
@@ -234,6 +247,12 @@ dvo["lr_score"] = lr.decision_function(Fdv)
 dvo["lr_prob"] = lr.predict_proba(Fdv)[:, 1]
 dvo["lr_thresh"] = best_f1_threshold(dv.y.values, dvo.lr_score.values)
 dvo.to_parquet(f"{outdir}/dev_preds.parquet")
+# every method's scores, for the energy evaluation (energy_eval.py)
+sd = dv[["user", "t", "app", "app_name", "y"]].copy(); sd["split"] = "dev"
+st = te[["user", "t", "app", "app_name", "y"]].copy(); st["split"] = "test"
+for k in all_dev:
+    sd["s_" + k], st["s_" + k] = all_dev[k], all_test[k]
+pd.concat([sd, st]).to_parquet(f"{outdir}/scores.parquet")
 
 # figures
 yt = te.y.values
