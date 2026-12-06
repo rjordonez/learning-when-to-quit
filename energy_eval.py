@@ -56,6 +56,7 @@ def window_energy(d):
 
 sc = sc.reset_index(drop=True)
 sc["energy"] = window_energy(sc)
+sc.to_parquet(f"{outdir}/scores_energy.parquet")  # per-example energy, used by calibrate.py
 dv = sc[sc.split == "dev"].reset_index(drop=True)
 te = sc[(sc.split == "test") & sc.energy.notna()].reset_index(drop=True)
 
@@ -65,6 +66,14 @@ def regret_threshold(y, s, target=0.05):
     ok = np.where(regret <= target)[0]
     return s[order][ok.max()] if len(ok) else -np.inf
 
+def saved_at_regret(y, s, e, target=0.05):
+    """Share of idle-app energy saved by the largest quit set (lowest scores first) whose
+    realized regret is <= target. Uses test labels: for comparing curves, not for setting tau."""
+    order = np.argsort(s); ys, es = y[order], e[order]
+    regret = np.cumsum(ys) / np.arange(1, len(ys) + 1)
+    ok = np.where(regret <= target)[0]
+    return (np.cumsum(es * (ys == 0))[ok.max()] / es[ys == 0].sum()) if len(ok) else 0.0
+
 rows = []
 tot_idle = te.energy[te.y == 0].sum()
 for m in methods:
@@ -73,7 +82,10 @@ for m in methods:
     rows.append(dict(method=m,
                      test_regret=te.y.values[q].mean() if q.any() else 0.0,
                      idle_apps_closed=(q & (te.y.values == 0)).sum() / (te.y.values == 0).sum(),
-                     idle_energy_saved=te.energy.values[q & (te.y.values == 0)].sum() / tot_idle))
+                     idle_energy_saved=te.energy.values[q & (te.y.values == 0)].sum() / tot_idle,
+                     # matched comparison: read each method's test curve at 5 / 7.5 / 10% realized regret
+                     **{f"saved_at_test_regret_{r:g}": saved_at_regret(te.y.values, te["s_" + m].values,
+                                                                     te.energy.values, r) for r in (0.05, 0.075, 0.10)}))
 res = pd.DataFrame(rows)
 res.to_csv(f"{outdir}/energy.csv", index=False)
 
@@ -95,10 +107,12 @@ print(res.round(3).to_string()); print(pd.DataFrame(per_user).round(3)); print(s
 # figure: PR curve and energy-vs-regret curve on the Mac test set
 short = {"Recency rule (quit if idle > T)": "Recency rule", "Most-frequently-used (24h)": "MFU",
          "Logistic regression (3 features)": "LR (3 feat.)", "Naive Bayes (bucketed features)": "Naive Bayes",
-         "Logistic regression (engineered, L2)": "LR (engineered)", "Gradient-boosted trees": "Boosted trees"}
+         "Logistic regression (engineered, L2)": "LR (engineered)", "Gradient-boosted trees": "Boosted trees", "GRU + features": "GRU + features"}
 fig, ax = plt.subplots(1, 2, figsize=(9, 3.6))
 yt = te.y.values
 for m, lab in short.items():
+    if "s_" + m not in te:
+        continue
     s = te["s_" + m].values
     p, r, _ = precision_recall_curve(yt, s)
     ax[0].plot(r, p, label=lab, lw=1.4)

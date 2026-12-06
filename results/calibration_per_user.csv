@@ -1,0 +1,973 @@
+method,policy,user,quits,regret
+Recency rule (quit if idle > T),global tau (dev),0,500,0.042
+Recency rule (quit if idle > T),global tau (dev),5,3129,0.0530520933205497
+Recency rule (quit if idle > T),global tau (dev),6,793,0.04791929382093316
+Recency rule (quit if idle > T),global tau (dev),11,863,0.026651216685979143
+Recency rule (quit if idle > T),global tau (dev),12,266,0.03007518796992481
+Recency rule (quit if idle > T),global tau (dev),18,1366,0.05417276720351391
+Recency rule (quit if idle > T),global tau (dev),21,736,0.035326086956521736
+Recency rule (quit if idle > T),global tau (dev),26,1449,0.05659075224292615
+Recency rule (quit if idle > T),global tau (dev),31,574,0.05400696864111498
+Recency rule (quit if idle > T),global tau (dev),33,1179,0.05258693808312129
+Recency rule (quit if idle > T),global tau (dev),37,387,0.025839793281653745
+Recency rule (quit if idle > T),global tau (dev),38,236,0.0635593220338983
+Recency rule (quit if idle > T),global tau (dev),39,678,0.028023598820058997
+Recency rule (quit if idle > T),global tau (dev),41,587,0.05281090289608177
+Recency rule (quit if idle > T),global tau (dev),50,1392,0.029454022988505746
+Recency rule (quit if idle > T),global tau (dev),58,429,0.018648018648018648
+Recency rule (quit if idle > T),global tau (dev),60,307,0.05211726384364821
+Recency rule (quit if idle > T),global tau (dev),61,678,0.06489675516224189
+Recency rule (quit if idle > T),global tau (dev),64,259,0.06563706563706563
+Recency rule (quit if idle > T),global tau (dev),67,611,0.06382978723404255
+Recency rule (quit if idle > T),global tau (dev),68,1775,0.03549295774647887
+Recency rule (quit if idle > T),global tau (dev),71,1490,0.05436241610738255
+Recency rule (quit if idle > T),global tau (dev),73,343,0.037900874635568516
+Recency rule (quit if idle > T),global tau (dev),74,1004,0.04880478087649402
+Recency rule (quit if idle > T),global tau (dev),79,1720,0.05930232558139535
+Recency rule (quit if idle > T),global tau (dev),82,260,0.03461538461538462
+Recency rule (quit if idle > T),global tau (dev),83,256,0.0859375
+Recency rule (quit if idle > T),global tau (dev),84,56,0.017857142857142856
+Recency rule (quit if idle > T),global tau (dev),87,587,0.039182282793867124
+Recency rule (quit if idle > T),global tau (dev),91,689,0.05660377358490566
+Recency rule (quit if idle > T),global tau (dev),99,123,0.08130081300813008
+Recency rule (quit if idle > T),global tau (dev),102,592,0.060810810810810814
+Recency rule (quit if idle > T),global tau (dev),104,532,0.09022556390977443
+Recency rule (quit if idle > T),global tau (dev),107,331,0.04229607250755287
+Recency rule (quit if idle > T),global tau (dev),109,551,0.06170598911070781
+Recency rule (quit if idle > T),global tau (dev),112,4976,0.05305466237942122
+Recency rule (quit if idle > T),global tau (dev),114,490,0.05102040816326531
+Recency rule (quit if idle > T),global tau (dev),115,1757,0.06374501992031872
+Recency rule (quit if idle > T),global tau (dev),116,1969,0.05180294565769426
+Recency rule (quit if idle > T),global tau (dev),119,6197,0.05954494110053252
+Recency rule (quit if idle > T),global tau (dev),125,156,0.05128205128205128
+Recency rule (quit if idle > T),global tau (dev),128,0,
+Recency rule (quit if idle > T),global tau (dev),131,846,0.07801418439716312
+Recency rule (quit if idle > T),global tau (dev),133,1104,0.035326086956521736
+Recency rule (quit if idle > T),global tau (dev),136,608,0.05921052631578947
+Recency rule (quit if idle > T),global tau (dev),137,2425,0.07381443298969072
+Recency rule (quit if idle > T),global tau (dev),138,9233,0.05361204375609228
+Recency rule (quit if idle > T),global tau (dev),139,1119,0.041108132260947276
+Recency rule (quit if idle > T),global tau (dev),147,1732,0.0710161662817552
+Recency rule (quit if idle > T),global tau (dev),150,609,0.0361247947454844
+Recency rule (quit if idle > T),global tau (dev),151,1618,0.04326328800988875
+Recency rule (quit if idle > T),global tau (dev),152,23,0.0
+Recency rule (quit if idle > T),global tau (dev),154,3351,0.047448522829006266
+Recency rule (quit if idle > T),global tau (dev),160,1188,0.0707070707070707
+Recency rule (quit if idle > T),global tau (dev),162,1545,0.03559870550161812
+Recency rule (quit if idle > T),global tau (dev),164,70,0.08571428571428572
+Recency rule (quit if idle > T),global tau (dev),168,826,0.031476997578692496
+Recency rule (quit if idle > T),global tau (dev),169,242,0.0371900826446281
+Recency rule (quit if idle > T),global tau (dev),179,1856,0.06088362068965517
+Recency rule (quit if idle > T),global tau (dev),180,539,0.05009276437847866
+Recency rule (quit if idle > T),global tau (dev),186,348,0.0603448275862069
+Recency rule (quit if idle > T),global tau (dev),187,951,0.04416403785488959
+Recency rule (quit if idle > T),global tau (dev),188,596,0.06375838926174497
+Recency rule (quit if idle > T),global tau (dev),189,286,0.04195804195804196
+Recency rule (quit if idle > T),global tau (dev),192,3538,0.05737704918032787
+Recency rule (quit if idle > T),global tau (dev),194,38,0.0
+Recency rule (quit if idle > T),global tau (dev),196,742,0.057951482479784364
+Recency rule (quit if idle > T),global tau (dev),202,945,0.0328042328042328
+Recency rule (quit if idle > T),global tau (dev),203,1346,0.05200594353640416
+Recency rule (quit if idle > T),global tau (dev),204,2762,0.05937726285300507
+Recency rule (quit if idle > T),global tau (dev),205,454,0.08149779735682819
+Recency rule (quit if idle > T),global tau (dev),216,932,0.04184549356223176
+Recency rule (quit if idle > T),global tau (dev),221,1508,0.04840848806366048
+Recency rule (quit if idle > T),global tau (dev),226,951,0.04206098843322818
+Recency rule (quit if idle > T),global tau (dev),227,1228,0.04315960912052117
+Recency rule (quit if idle > T),global tau (dev),229,1222,0.049099836333878884
+Recency rule (quit if idle > T),global tau (dev),231,396,0.04292929292929293
+Recency rule (quit if idle > T),global tau (dev),239,24,0.0
+Recency rule (quit if idle > T),global tau (dev),240,0,
+Recency rule (quit if idle > T),global tau (dev),244,745,0.03087248322147651
+Recency rule (quit if idle > T),global tau (dev),246,1095,0.04657534246575343
+Recency rule (quit if idle > T),global tau (dev),247,2134,0.04873477038425492
+Recency rule (quit if idle > T),global tau (dev),248,284,0.0528169014084507
+Recency rule (quit if idle > T),global tau (dev),249,220,0.00909090909090909
+Recency rule (quit if idle > T),global tau (dev),252,1980,0.05505050505050505
+Recency rule (quit if idle > T),global tau (dev),254,2489,0.0441944556046605
+Recency rule (quit if idle > T),global tau (dev),255,1378,0.03265602322206096
+Recency rule (quit if idle > T),global tau (dev),257,490,0.04285714285714286
+Recency rule (quit if idle > T),global tau (dev),258,127,0.14173228346456693
+Recency rule (quit if idle > T),global tau (dev),259,1289,0.02560124127230411
+Recency rule (quit if idle > T),global tau (dev),260,1192,0.06795302013422819
+Recency rule (quit if idle > T),global tau (dev),262,753,0.08366533864541832
+Recency rule (quit if idle > T),global tau (dev),263,1395,0.04372759856630824
+Recency rule (quit if idle > T),global tau (dev),267,1081,0.05735430157261795
+Recency rule (quit if idle > T),global tau (dev),268,0,
+Recency rule (quit if idle > T),global tau (dev),269,3511,0.06436912560524068
+Recency rule (quit if idle > T),global tau (dev),270,812,0.03201970443349754
+Recency rule (quit if idle > T),global tau (dev),271,189,0.0582010582010582
+Recency rule (quit if idle > T),global tau (dev),273,215,0.14418604651162792
+Recency rule (quit if idle > T),global tau (dev),276,543,0.0423572744014733
+Recency rule (quit if idle > T),global tau (dev),279,150,0.06666666666666667
+Recency rule (quit if idle > T),global tau (dev),280,564,0.07092198581560284
+Recency rule (quit if idle > T),global tau (dev),281,85,0.0
+Recency rule (quit if idle > T),global tau (dev),283,402,0.024875621890547265
+Recency rule (quit if idle > T),global tau (dev),284,1530,0.06013071895424837
+Recency rule (quit if idle > T),global tau (dev),285,1311,0.038901601830663615
+Recency rule (quit if idle > T),global tau (dev),289,1091,0.027497708524289642
+Recency rule (quit if idle > T),global tau (dev),290,7148,0.04280917739227756
+Recency rule (quit if idle > T),per-user tau (dev),0,500,0.042
+Recency rule (quit if idle > T),per-user tau (dev),5,4092,0.06622678396871945
+Recency rule (quit if idle > T),per-user tau (dev),6,379,0.05804749340369393
+Recency rule (quit if idle > T),per-user tau (dev),11,1232,0.05519480519480519
+Recency rule (quit if idle > T),per-user tau (dev),12,266,0.03007518796992481
+Recency rule (quit if idle > T),per-user tau (dev),18,92,0.0
+Recency rule (quit if idle > T),per-user tau (dev),21,1114,0.05475763016157989
+Recency rule (quit if idle > T),per-user tau (dev),26,1696,0.05365566037735849
+Recency rule (quit if idle > T),per-user tau (dev),31,221,0.00904977375565611
+Recency rule (quit if idle > T),per-user tau (dev),33,524,0.04007633587786259
+Recency rule (quit if idle > T),per-user tau (dev),37,359,0.027855153203342618
+Recency rule (quit if idle > T),per-user tau (dev),38,449,0.08908685968819599
+Recency rule (quit if idle > T),per-user tau (dev),39,1427,0.14856341976173792
+Recency rule (quit if idle > T),per-user tau (dev),41,1096,0.125
+Recency rule (quit if idle > T),per-user tau (dev),50,1781,0.037619314991577765
+Recency rule (quit if idle > T),per-user tau (dev),58,429,0.018648018648018648
+Recency rule (quit if idle > T),per-user tau (dev),60,700,0.11
+Recency rule (quit if idle > T),per-user tau (dev),61,810,0.05925925925925926
+Recency rule (quit if idle > T),per-user tau (dev),64,276,0.06521739130434782
+Recency rule (quit if idle > T),per-user tau (dev),67,589,0.06451612903225806
+Recency rule (quit if idle > T),per-user tau (dev),68,2501,0.045181927229108354
+Recency rule (quit if idle > T),per-user tau (dev),71,1895,0.06279683377308708
+Recency rule (quit if idle > T),per-user tau (dev),73,343,0.037900874635568516
+Recency rule (quit if idle > T),per-user tau (dev),74,1101,0.051771117166212535
+Recency rule (quit if idle > T),per-user tau (dev),79,3093,0.11251212415130941
+Recency rule (quit if idle > T),per-user tau (dev),82,540,0.08888888888888889
+Recency rule (quit if idle > T),per-user tau (dev),83,373,0.06702412868632708
+Recency rule (quit if idle > T),per-user tau (dev),84,103,0.009708737864077669
+Recency rule (quit if idle > T),per-user tau (dev),87,1075,0.08837209302325581
+Recency rule (quit if idle > T),per-user tau (dev),91,689,0.05660377358490566
+Recency rule (quit if idle > T),per-user tau (dev),99,123,0.08130081300813008
+Recency rule (quit if idle > T),per-user tau (dev),102,763,0.07601572739187418
+Recency rule (quit if idle > T),per-user tau (dev),104,269,0.08921933085501858
+Recency rule (quit if idle > T),per-user tau (dev),107,479,0.09603340292275574
+Recency rule (quit if idle > T),per-user tau (dev),109,522,0.06513409961685823
+Recency rule (quit if idle > T),per-user tau (dev),112,3994,0.053329994992488736
+Recency rule (quit if idle > T),per-user tau (dev),114,607,0.05601317957166392
+Recency rule (quit if idle > T),per-user tau (dev),115,1621,0.05983960518198643
+Recency rule (quit if idle > T),per-user tau (dev),116,2325,0.05204301075268817
+Recency rule (quit if idle > T),per-user tau (dev),119,6197,0.05954494110053252
+Recency rule (quit if idle > T),per-user tau (dev),125,342,0.04678362573099415
+Recency rule (quit if idle > T),per-user tau (dev),128,0,
+Recency rule (quit if idle > T),per-user tau (dev),131,911,0.07793633369923161
+Recency rule (quit if idle > T),per-user tau (dev),133,350,0.03142857142857143
+Recency rule (quit if idle > T),per-user tau (dev),136,115,0.043478260869565216
+Recency rule (quit if idle > T),per-user tau (dev),137,1669,0.08388256440982625
+Recency rule (quit if idle > T),per-user tau (dev),138,7239,0.05152645393010084
+Recency rule (quit if idle > T),per-user tau (dev),139,1316,0.056990881458966566
+Recency rule (quit if idle > T),per-user tau (dev),147,633,0.05845181674565561
+Recency rule (quit if idle > T),per-user tau (dev),150,825,0.048484848484848485
+Recency rule (quit if idle > T),per-user tau (dev),151,1134,0.02821869488536155
+Recency rule (quit if idle > T),per-user tau (dev),152,23,0.0
+Recency rule (quit if idle > T),per-user tau (dev),154,1739,0.0523289246693502
+Recency rule (quit if idle > T),per-user tau (dev),160,938,0.0650319829424307
+Recency rule (quit if idle > T),per-user tau (dev),162,1812,0.04415011037527594
+Recency rule (quit if idle > T),per-user tau (dev),164,173,0.04046242774566474
+Recency rule (quit if idle > T),per-user tau (dev),168,1474,0.07666214382632293
+Recency rule (quit if idle > T),per-user tau (dev),169,326,0.05214723926380368
+Recency rule (quit if idle > T),per-user tau (dev),179,1518,0.054677206851119896
+Recency rule (quit if idle > T),per-user tau (dev),180,453,0.05739514348785872
+Recency rule (quit if idle > T),per-user tau (dev),186,348,0.0603448275862069
+Recency rule (quit if idle > T),per-user tau (dev),187,325,0.03076923076923077
+Recency rule (quit if idle > T),per-user tau (dev),188,814,0.09213759213759214
+Recency rule (quit if idle > T),per-user tau (dev),189,286,0.04195804195804196
+Recency rule (quit if idle > T),per-user tau (dev),192,2853,0.05643182614791448
+Recency rule (quit if idle > T),per-user tau (dev),194,149,0.09395973154362416
+Recency rule (quit if idle > T),per-user tau (dev),196,1144,0.07954545454545454
+Recency rule (quit if idle > T),per-user tau (dev),202,1061,0.03204524033930255
+Recency rule (quit if idle > T),per-user tau (dev),203,2193,0.0870953032375741
+Recency rule (quit if idle > T),per-user tau (dev),204,3012,0.06142098273572377
+Recency rule (quit if idle > T),per-user tau (dev),205,233,0.02575107296137339
+Recency rule (quit if idle > T),per-user tau (dev),216,788,0.044416243654822336
+Recency rule (quit if idle > T),per-user tau (dev),221,1958,0.06894790602655772
+Recency rule (quit if idle > T),per-user tau (dev),226,951,0.04206098843322818
+Recency rule (quit if idle > T),per-user tau (dev),227,871,0.03559127439724455
+Recency rule (quit if idle > T),per-user tau (dev),229,762,0.048556430446194225
+Recency rule (quit if idle > T),per-user tau (dev),231,629,0.07313195548489666
+Recency rule (quit if idle > T),per-user tau (dev),239,24,0.0
+Recency rule (quit if idle > T),per-user tau (dev),240,5,0.2
+Recency rule (quit if idle > T),per-user tau (dev),244,1332,0.07732732732732733
+Recency rule (quit if idle > T),per-user tau (dev),246,1320,0.058333333333333334
+Recency rule (quit if idle > T),per-user tau (dev),247,2442,0.04873054873054873
+Recency rule (quit if idle > T),per-user tau (dev),248,284,0.0528169014084507
+Recency rule (quit if idle > T),per-user tau (dev),249,220,0.00909090909090909
+Recency rule (quit if idle > T),per-user tau (dev),252,755,0.051655629139072845
+Recency rule (quit if idle > T),per-user tau (dev),254,2072,0.03812741312741313
+Recency rule (quit if idle > T),per-user tau (dev),255,1584,0.03156565656565657
+Recency rule (quit if idle > T),per-user tau (dev),257,849,0.07302709069493522
+Recency rule (quit if idle > T),per-user tau (dev),258,26,0.23076923076923078
+Recency rule (quit if idle > T),per-user tau (dev),259,1729,0.05668016194331984
+Recency rule (quit if idle > T),per-user tau (dev),260,852,0.06338028169014084
+Recency rule (quit if idle > T),per-user tau (dev),262,33,0.09090909090909091
+Recency rule (quit if idle > T),per-user tau (dev),263,1229,0.04068348250610252
+Recency rule (quit if idle > T),per-user tau (dev),267,1175,0.05617021276595745
+Recency rule (quit if idle > T),per-user tau (dev),268,0,
+Recency rule (quit if idle > T),per-user tau (dev),269,3325,0.061654135338345864
+Recency rule (quit if idle > T),per-user tau (dev),270,1069,0.05706267539756782
+Recency rule (quit if idle > T),per-user tau (dev),271,419,0.07159904534606205
+Recency rule (quit if idle > T),per-user tau (dev),273,218,0.14220183486238533
+Recency rule (quit if idle > T),per-user tau (dev),276,192,0.057291666666666664
+Recency rule (quit if idle > T),per-user tau (dev),279,330,0.06363636363636363
+Recency rule (quit if idle > T),per-user tau (dev),280,492,0.06504065040650407
+Recency rule (quit if idle > T),per-user tau (dev),281,159,0.031446540880503145
+Recency rule (quit if idle > T),per-user tau (dev),283,517,0.04061895551257253
+Recency rule (quit if idle > T),per-user tau (dev),284,1530,0.06013071895424837
+Recency rule (quit if idle > T),per-user tau (dev),285,1655,0.044108761329305135
+Recency rule (quit if idle > T),per-user tau (dev),289,1472,0.043478260869565216
+Recency rule (quit if idle > T),per-user tau (dev),290,5684,0.038353272343420126
+Recency rule (quit if idle > T),rolling per-user tau (7 days),0,865,0.06820809248554913
+Recency rule (quit if idle > T),rolling per-user tau (7 days),5,3436,0.05966239813736903
+Recency rule (quit if idle > T),rolling per-user tau (7 days),6,713,0.051893408134642355
+Recency rule (quit if idle > T),rolling per-user tau (7 days),11,1198,0.052587646076794656
+Recency rule (quit if idle > T),rolling per-user tau (7 days),12,467,0.1006423982869379
+Recency rule (quit if idle > T),rolling per-user tau (7 days),18,214,0.02336448598130841
+Recency rule (quit if idle > T),rolling per-user tau (7 days),21,1060,0.052830188679245285
+Recency rule (quit if idle > T),rolling per-user tau (7 days),26,1592,0.0571608040201005
+Recency rule (quit if idle > T),rolling per-user tau (7 days),31,524,0.04961832061068702
+Recency rule (quit if idle > T),rolling per-user tau (7 days),33,690,0.042028985507246375
+Recency rule (quit if idle > T),rolling per-user tau (7 days),37,497,0.02414486921529175
+Recency rule (quit if idle > T),rolling per-user tau (7 days),38,415,0.07710843373493977
+Recency rule (quit if idle > T),rolling per-user tau (7 days),39,1084,0.10424354243542436
+Recency rule (quit if idle > T),rolling per-user tau (7 days),41,927,0.10679611650485436
+Recency rule (quit if idle > T),rolling per-user tau (7 days),50,1813,0.04136789851075565
+Recency rule (quit if idle > T),rolling per-user tau (7 days),58,530,0.0509433962264151
+Recency rule (quit if idle > T),rolling per-user tau (7 days),60,673,0.09955423476968796
+Recency rule (quit if idle > T),rolling per-user tau (7 days),61,689,0.047895500725689405
+Recency rule (quit if idle > T),rolling per-user tau (7 days),64,274,0.06569343065693431
+Recency rule (quit if idle > T),rolling per-user tau (7 days),67,521,0.061420345489443376
+Recency rule (quit if idle > T),rolling per-user tau (7 days),68,2532,0.0485781990521327
+Recency rule (quit if idle > T),rolling per-user tau (7 days),71,1831,0.0622610595303113
+Recency rule (quit if idle > T),rolling per-user tau (7 days),73,636,0.1320754716981132
+Recency rule (quit if idle > T),rolling per-user tau (7 days),74,1105,0.05248868778280543
+Recency rule (quit if idle > T),rolling per-user tau (7 days),79,2615,0.08565965583173996
+Recency rule (quit if idle > T),rolling per-user tau (7 days),82,405,0.08888888888888889
+Recency rule (quit if idle > T),rolling per-user tau (7 days),83,440,0.075
+Recency rule (quit if idle > T),rolling per-user tau (7 days),84,179,0.0446927374301676
+Recency rule (quit if idle > T),rolling per-user tau (7 days),87,1066,0.08630393996247655
+Recency rule (quit if idle > T),rolling per-user tau (7 days),91,494,0.10931174089068826
+Recency rule (quit if idle > T),rolling per-user tau (7 days),99,618,0.24757281553398058
+Recency rule (quit if idle > T),rolling per-user tau (7 days),102,754,0.08355437665782493
+Recency rule (quit if idle > T),rolling per-user tau (7 days),104,203,0.09852216748768473
+Recency rule (quit if idle > T),rolling per-user tau (7 days),107,458,0.08296943231441048
+Recency rule (quit if idle > T),rolling per-user tau (7 days),109,370,0.05405405405405406
+Recency rule (quit if idle > T),rolling per-user tau (7 days),112,3189,0.04923173408592035
+Recency rule (quit if idle > T),rolling per-user tau (7 days),114,629,0.05246422893481717
+Recency rule (quit if idle > T),rolling per-user tau (7 days),115,1613,0.05889646621202728
+Recency rule (quit if idle > T),rolling per-user tau (7 days),116,2105,0.05320665083135392
+Recency rule (quit if idle > T),rolling per-user tau (7 days),119,4413,0.10967595739859506
+Recency rule (quit if idle > T),rolling per-user tau (7 days),125,338,0.05325443786982249
+Recency rule (quit if idle > T),rolling per-user tau (7 days),128,0,
+Recency rule (quit if idle > T),rolling per-user tau (7 days),131,721,0.07350901525658807
+Recency rule (quit if idle > T),rolling per-user tau (7 days),133,729,0.03292181069958848
+Recency rule (quit if idle > T),rolling per-user tau (7 days),136,142,0.035211267605633804
+Recency rule (quit if idle > T),rolling per-user tau (7 days),137,1330,0.07293233082706767
+Recency rule (quit if idle > T),rolling per-user tau (7 days),138,5631,0.056828272065352514
+Recency rule (quit if idle > T),rolling per-user tau (7 days),139,1167,0.05398457583547558
+Recency rule (quit if idle > T),rolling per-user tau (7 days),147,633,0.05845181674565561
+Recency rule (quit if idle > T),rolling per-user tau (7 days),150,830,0.04819277108433735
+Recency rule (quit if idle > T),rolling per-user tau (7 days),151,1422,0.03656821378340366
+Recency rule (quit if idle > T),rolling per-user tau (7 days),152,45,0.06666666666666667
+Recency rule (quit if idle > T),rolling per-user tau (7 days),154,2577,0.0473418703919286
+Recency rule (quit if idle > T),rolling per-user tau (7 days),160,684,0.07456140350877193
+Recency rule (quit if idle > T),rolling per-user tau (7 days),162,1803,0.04658901830282862
+Recency rule (quit if idle > T),rolling per-user tau (7 days),164,169,0.04142011834319527
+Recency rule (quit if idle > T),rolling per-user tau (7 days),168,1379,0.06381435823060189
+Recency rule (quit if idle > T),rolling per-user tau (7 days),169,318,0.050314465408805034
+Recency rule (quit if idle > T),rolling per-user tau (7 days),179,1448,0.05593922651933702
+Recency rule (quit if idle > T),rolling per-user tau (7 days),180,472,0.0614406779661017
+Recency rule (quit if idle > T),rolling per-user tau (7 days),186,530,0.08490566037735849
+Recency rule (quit if idle > T),rolling per-user tau (7 days),187,635,0.05196850393700787
+Recency rule (quit if idle > T),rolling per-user tau (7 days),188,419,0.1026252983293556
+Recency rule (quit if idle > T),rolling per-user tau (7 days),189,581,0.10843373493975904
+Recency rule (quit if idle > T),rolling per-user tau (7 days),192,2819,0.05427456544874069
+Recency rule (quit if idle > T),rolling per-user tau (7 days),194,145,0.09655172413793103
+Recency rule (quit if idle > T),rolling per-user tau (7 days),196,676,0.07100591715976332
+Recency rule (quit if idle > T),rolling per-user tau (7 days),202,1039,0.030798845043310877
+Recency rule (quit if idle > T),rolling per-user tau (7 days),203,2033,0.07230693556320708
+Recency rule (quit if idle > T),rolling per-user tau (7 days),204,2694,0.05679287305122494
+Recency rule (quit if idle > T),rolling per-user tau (7 days),205,323,0.06811145510835913
+Recency rule (quit if idle > T),rolling per-user tau (7 days),216,1000,0.048
+Recency rule (quit if idle > T),rolling per-user tau (7 days),221,1836,0.06427015250544663
+Recency rule (quit if idle > T),rolling per-user tau (7 days),226,1227,0.05052974735126324
+Recency rule (quit if idle > T),rolling per-user tau (7 days),227,1074,0.04189944134078212
+Recency rule (quit if idle > T),rolling per-user tau (7 days),229,864,0.04861111111111111
+Recency rule (quit if idle > T),rolling per-user tau (7 days),231,618,0.0744336569579288
+Recency rule (quit if idle > T),rolling per-user tau (7 days),239,71,0.11267605633802817
+Recency rule (quit if idle > T),rolling per-user tau (7 days),240,19,0.15789473684210525
+Recency rule (quit if idle > T),rolling per-user tau (7 days),244,1182,0.0583756345177665
+Recency rule (quit if idle > T),rolling per-user tau (7 days),246,881,0.05221339387060159
+Recency rule (quit if idle > T),rolling per-user tau (7 days),247,2452,0.048939641109298535
+Recency rule (quit if idle > T),rolling per-user tau (7 days),248,451,0.11751662971175167
+Recency rule (quit if idle > T),rolling per-user tau (7 days),249,422,0.037914691943127965
+Recency rule (quit if idle > T),rolling per-user tau (7 days),252,1658,0.05307599517490953
+Recency rule (quit if idle > T),rolling per-user tau (7 days),254,2398,0.0408673894912427
+Recency rule (quit if idle > T),rolling per-user tau (7 days),255,1643,0.033475349969567865
+Recency rule (quit if idle > T),rolling per-user tau (7 days),257,816,0.06740196078431372
+Recency rule (quit if idle > T),rolling per-user tau (7 days),258,26,0.23076923076923078
+Recency rule (quit if idle > T),rolling per-user tau (7 days),259,1723,0.05629715612304121
+Recency rule (quit if idle > T),rolling per-user tau (7 days),260,792,0.07575757575757576
+Recency rule (quit if idle > T),rolling per-user tau (7 days),262,33,0.09090909090909091
+Recency rule (quit if idle > T),rolling per-user tau (7 days),263,1378,0.047895500725689405
+Recency rule (quit if idle > T),rolling per-user tau (7 days),267,1149,0.057441253263707574
+Recency rule (quit if idle > T),rolling per-user tau (7 days),268,12,0.0
+Recency rule (quit if idle > T),rolling per-user tau (7 days),269,3252,0.061808118081180814
+Recency rule (quit if idle > T),rolling per-user tau (7 days),270,1073,0.05684995340167754
+Recency rule (quit if idle > T),rolling per-user tau (7 days),271,378,0.07671957671957672
+Recency rule (quit if idle > T),rolling per-user tau (7 days),273,130,0.14615384615384616
+Recency rule (quit if idle > T),rolling per-user tau (7 days),276,257,0.042801556420233464
+Recency rule (quit if idle > T),rolling per-user tau (7 days),279,328,0.06402439024390244
+Recency rule (quit if idle > T),rolling per-user tau (7 days),280,270,0.11481481481481481
+Recency rule (quit if idle > T),rolling per-user tau (7 days),281,159,0.031446540880503145
+Recency rule (quit if idle > T),rolling per-user tau (7 days),283,541,0.04436229205175601
+Recency rule (quit if idle > T),rolling per-user tau (7 days),284,810,0.0728395061728395
+Recency rule (quit if idle > T),rolling per-user tau (7 days),285,1723,0.046430644225188625
+Recency rule (quit if idle > T),rolling per-user tau (7 days),289,1466,0.04638472032742155
+Recency rule (quit if idle > T),rolling per-user tau (7 days),290,6830,0.043923865300146414
+"Logistic regression (engineered, L2)",global tau (dev),0,778,0.043701799485861184
+"Logistic regression (engineered, L2)",global tau (dev),5,3978,0.04700854700854701
+"Logistic regression (engineered, L2)",global tau (dev),6,1299,0.03695150115473441
+"Logistic regression (engineered, L2)",global tau (dev),11,1115,0.026905829596412557
+"Logistic regression (engineered, L2)",global tau (dev),12,536,0.08208955223880597
+"Logistic regression (engineered, L2)",global tau (dev),18,1542,0.03372243839169909
+"Logistic regression (engineered, L2)",global tau (dev),21,1097,0.04375569735642662
+"Logistic regression (engineered, L2)",global tau (dev),26,1958,0.05822267620020429
+"Logistic regression (engineered, L2)",global tau (dev),31,961,0.055150884495317375
+"Logistic regression (engineered, L2)",global tau (dev),33,1527,0.053700065487884745
+"Logistic regression (engineered, L2)",global tau (dev),37,567,0.031746031746031744
+"Logistic regression (engineered, L2)",global tau (dev),38,355,0.05352112676056338
+"Logistic regression (engineered, L2)",global tau (dev),39,1007,0.04568023833167825
+"Logistic regression (engineered, L2)",global tau (dev),41,824,0.0691747572815534
+"Logistic regression (engineered, L2)",global tau (dev),50,1801,0.029983342587451417
+"Logistic regression (engineered, L2)",global tau (dev),58,602,0.02823920265780731
+"Logistic regression (engineered, L2)",global tau (dev),60,569,0.06678383128295255
+"Logistic regression (engineered, L2)",global tau (dev),61,844,0.05568720379146919
+"Logistic regression (engineered, L2)",global tau (dev),64,486,0.04938271604938271
+"Logistic regression (engineered, L2)",global tau (dev),67,939,0.07561235356762513
+"Logistic regression (engineered, L2)",global tau (dev),68,2309,0.036379385015158076
+"Logistic regression (engineered, L2)",global tau (dev),71,2008,0.038346613545816734
+"Logistic regression (engineered, L2)",global tau (dev),73,597,0.06030150753768844
+"Logistic regression (engineered, L2)",global tau (dev),74,1380,0.05507246376811594
+"Logistic regression (engineered, L2)",global tau (dev),79,2343,0.058898847631242
+"Logistic regression (engineered, L2)",global tau (dev),82,478,0.07531380753138076
+"Logistic regression (engineered, L2)",global tau (dev),83,488,0.05942622950819672
+"Logistic regression (engineered, L2)",global tau (dev),84,184,0.03804347826086957
+"Logistic regression (engineered, L2)",global tau (dev),87,781,0.03201024327784891
+"Logistic regression (engineered, L2)",global tau (dev),91,1304,0.08665644171779141
+"Logistic regression (engineered, L2)",global tau (dev),99,458,0.10698689956331878
+"Logistic regression (engineered, L2)",global tau (dev),102,760,0.07236842105263158
+"Logistic regression (engineered, L2)",global tau (dev),104,610,0.07868852459016394
+"Logistic regression (engineered, L2)",global tau (dev),107,614,0.08306188925081433
+"Logistic regression (engineered, L2)",global tau (dev),109,750,0.084
+"Logistic regression (engineered, L2)",global tau (dev),112,5980,0.0451505016722408
+"Logistic regression (engineered, L2)",global tau (dev),114,725,0.04827586206896552
+"Logistic regression (engineered, L2)",global tau (dev),115,2345,0.05287846481876333
+"Logistic regression (engineered, L2)",global tau (dev),116,2655,0.047080979284369114
+"Logistic regression (engineered, L2)",global tau (dev),119,10085,0.07307882994546357
+"Logistic regression (engineered, L2)",global tau (dev),125,287,0.0313588850174216
+"Logistic regression (engineered, L2)",global tau (dev),128,18,0.0
+"Logistic regression (engineered, L2)",global tau (dev),131,1058,0.06143667296786389
+"Logistic regression (engineered, L2)",global tau (dev),133,1449,0.04278812974465148
+"Logistic regression (engineered, L2)",global tau (dev),136,978,0.06339468302658487
+"Logistic regression (engineered, L2)",global tau (dev),137,3425,0.06481751824817518
+"Logistic regression (engineered, L2)",global tau (dev),138,12646,0.04934366598133797
+"Logistic regression (engineered, L2)",global tau (dev),139,1633,0.06307409675443969
+"Logistic regression (engineered, L2)",global tau (dev),147,2557,0.08642940946421587
+"Logistic regression (engineered, L2)",global tau (dev),150,817,0.033047735618115054
+"Logistic regression (engineered, L2)",global tau (dev),151,1992,0.0356425702811245
+"Logistic regression (engineered, L2)",global tau (dev),152,106,0.11320754716981132
+"Logistic regression (engineered, L2)",global tau (dev),154,4321,0.0444341587595464
+"Logistic regression (engineered, L2)",global tau (dev),160,1676,0.06443914081145585
+"Logistic regression (engineered, L2)",global tau (dev),162,2029,0.041399704287826515
+"Logistic regression (engineered, L2)",global tau (dev),164,192,0.026041666666666668
+"Logistic regression (engineered, L2)",global tau (dev),168,1118,0.03130590339892665
+"Logistic regression (engineered, L2)",global tau (dev),169,331,0.0513595166163142
+"Logistic regression (engineered, L2)",global tau (dev),179,2405,0.04948024948024948
+"Logistic regression (engineered, L2)",global tau (dev),180,663,0.0392156862745098
+"Logistic regression (engineered, L2)",global tau (dev),186,657,0.0730593607305936
+"Logistic regression (engineered, L2)",global tau (dev),187,1161,0.04220499569336779
+"Logistic regression (engineered, L2)",global tau (dev),188,889,0.08098987626546682
+"Logistic regression (engineered, L2)",global tau (dev),189,524,0.07442748091603053
+"Logistic regression (engineered, L2)",global tau (dev),192,5116,0.056684910086004694
+"Logistic regression (engineered, L2)",global tau (dev),194,136,0.058823529411764705
+"Logistic regression (engineered, L2)",global tau (dev),196,1359,0.06622516556291391
+"Logistic regression (engineered, L2)",global tau (dev),202,1327,0.03391107761868877
+"Logistic regression (engineered, L2)",global tau (dev),203,1860,0.047311827956989246
+"Logistic regression (engineered, L2)",global tau (dev),204,3466,0.06289671090594345
+"Logistic regression (engineered, L2)",global tau (dev),205,682,0.05865102639296188
+"Logistic regression (engineered, L2)",global tau (dev),216,1205,0.043153526970954356
+"Logistic regression (engineered, L2)",global tau (dev),221,1856,0.04849137931034483
+"Logistic regression (engineered, L2)",global tau (dev),226,1605,0.06728971962616823
+"Logistic regression (engineered, L2)",global tau (dev),227,1793,0.05465699944227551
+"Logistic regression (engineered, L2)",global tau (dev),229,1821,0.050521691378363535
+"Logistic regression (engineered, L2)",global tau (dev),231,523,0.03441682600382409
+"Logistic regression (engineered, L2)",global tau (dev),239,49,0.061224489795918366
+"Logistic regression (engineered, L2)",global tau (dev),240,13,0.15384615384615385
+"Logistic regression (engineered, L2)",global tau (dev),244,1312,0.054115853658536585
+"Logistic regression (engineered, L2)",global tau (dev),246,1493,0.046215673141326186
+"Logistic regression (engineered, L2)",global tau (dev),247,2631,0.039148612694792854
+"Logistic regression (engineered, L2)",global tau (dev),248,447,0.03803131991051454
+"Logistic regression (engineered, L2)",global tau (dev),249,355,0.022535211267605635
+"Logistic regression (engineered, L2)",global tau (dev),252,2487,0.036992360273421794
+"Logistic regression (engineered, L2)",global tau (dev),254,2943,0.04111450900441726
+"Logistic regression (engineered, L2)",global tau (dev),255,1554,0.027670527670527672
+"Logistic regression (engineered, L2)",global tau (dev),257,727,0.04676753782668501
+"Logistic regression (engineered, L2)",global tau (dev),258,266,0.06766917293233082
+"Logistic regression (engineered, L2)",global tau (dev),259,1474,0.025101763907734057
+"Logistic regression (engineered, L2)",global tau (dev),260,2303,0.0790273556231003
+"Logistic regression (engineered, L2)",global tau (dev),262,1413,0.08492569002123142
+"Logistic regression (engineered, L2)",global tau (dev),263,1667,0.041391721655668866
+"Logistic regression (engineered, L2)",global tau (dev),267,1345,0.0379182156133829
+"Logistic regression (engineered, L2)",global tau (dev),268,7,0.0
+"Logistic regression (engineered, L2)",global tau (dev),269,3890,0.04473007712082262
+"Logistic regression (engineered, L2)",global tau (dev),270,1050,0.03142857142857143
+"Logistic regression (engineered, L2)",global tau (dev),271,329,0.0486322188449848
+"Logistic regression (engineered, L2)",global tau (dev),273,322,0.08074534161490683
+"Logistic regression (engineered, L2)",global tau (dev),276,712,0.05056179775280899
+"Logistic regression (engineered, L2)",global tau (dev),279,246,0.056910569105691054
+"Logistic regression (engineered, L2)",global tau (dev),280,768,0.07552083333333333
+"Logistic regression (engineered, L2)",global tau (dev),281,123,0.016260162601626018
+"Logistic regression (engineered, L2)",global tau (dev),283,522,0.028735632183908046
+"Logistic regression (engineered, L2)",global tau (dev),284,2512,0.06926751592356688
+"Logistic regression (engineered, L2)",global tau (dev),285,1591,0.03519798868636078
+"Logistic regression (engineered, L2)",global tau (dev),289,1496,0.024732620320855617
+"Logistic regression (engineered, L2)",global tau (dev),290,9637,0.039327591574141334
+"Logistic regression (engineered, L2)",per-user tau (dev),0,778,0.043701799485861184
+"Logistic regression (engineered, L2)",per-user tau (dev),5,4440,0.05518018018018018
+"Logistic regression (engineered, L2)",per-user tau (dev),6,1339,0.039581777445855115
+"Logistic regression (engineered, L2)",per-user tau (dev),11,1373,0.06045156591405681
+"Logistic regression (engineered, L2)",per-user tau (dev),12,536,0.08208955223880597
+"Logistic regression (engineered, L2)",per-user tau (dev),18,1027,0.021421616358325218
+"Logistic regression (engineered, L2)",per-user tau (dev),21,1125,0.04622222222222222
+"Logistic regression (engineered, L2)",per-user tau (dev),26,2116,0.06049149338374291
+"Logistic regression (engineered, L2)",per-user tau (dev),31,609,0.026272577996715927
+"Logistic regression (engineered, L2)",per-user tau (dev),33,583,0.0
+"Logistic regression (engineered, L2)",per-user tau (dev),37,477,0.014675052410901468
+"Logistic regression (engineered, L2)",per-user tau (dev),38,456,0.08771929824561403
+"Logistic regression (engineered, L2)",per-user tau (dev),39,1405,0.13736654804270462
+"Logistic regression (engineered, L2)",per-user tau (dev),41,1033,0.09196515004840271
+"Logistic regression (engineered, L2)",per-user tau (dev),50,1932,0.039337474120082816
+"Logistic regression (engineered, L2)",per-user tau (dev),58,602,0.02823920265780731
+"Logistic regression (engineered, L2)",per-user tau (dev),60,731,0.1121751025991792
+"Logistic regression (engineered, L2)",per-user tau (dev),61,765,0.0457516339869281
+"Logistic regression (engineered, L2)",per-user tau (dev),64,556,0.06654676258992806
+"Logistic regression (engineered, L2)",per-user tau (dev),67,872,0.06880733944954129
+"Logistic regression (engineered, L2)",per-user tau (dev),68,2533,0.044611133043821555
+"Logistic regression (engineered, L2)",per-user tau (dev),71,2354,0.06499575191163977
+"Logistic regression (engineered, L2)",per-user tau (dev),73,597,0.06030150753768844
+"Logistic regression (engineered, L2)",per-user tau (dev),74,1410,0.05602836879432624
+"Logistic regression (engineered, L2)",per-user tau (dev),79,3089,0.10326966655875688
+"Logistic regression (engineered, L2)",per-user tau (dev),82,617,0.12155591572123177
+"Logistic regression (engineered, L2)",per-user tau (dev),83,484,0.05991735537190083
+"Logistic regression (engineered, L2)",per-user tau (dev),84,107,0.009345794392523364
+"Logistic regression (engineered, L2)",per-user tau (dev),87,1064,0.08082706766917293
+"Logistic regression (engineered, L2)",per-user tau (dev),91,1304,0.08665644171779141
+"Logistic regression (engineered, L2)",per-user tau (dev),99,458,0.10698689956331878
+"Logistic regression (engineered, L2)",per-user tau (dev),102,919,0.08705114254624592
+"Logistic regression (engineered, L2)",per-user tau (dev),104,493,0.06490872210953347
+"Logistic regression (engineered, L2)",per-user tau (dev),107,687,0.09461426491994178
+"Logistic regression (engineered, L2)",per-user tau (dev),109,684,0.07017543859649122
+"Logistic regression (engineered, L2)",per-user tau (dev),112,5673,0.040895469769081615
+"Logistic regression (engineered, L2)",per-user tau (dev),114,706,0.049575070821529746
+"Logistic regression (engineered, L2)",per-user tau (dev),115,2290,0.04890829694323144
+"Logistic regression (engineered, L2)",per-user tau (dev),116,2992,0.06049465240641711
+"Logistic regression (engineered, L2)",per-user tau (dev),119,10085,0.07307882994546357
+"Logistic regression (engineered, L2)",per-user tau (dev),125,350,0.04285714285714286
+"Logistic regression (engineered, L2)",per-user tau (dev),128,13,0.0
+"Logistic regression (engineered, L2)",per-user tau (dev),131,1234,0.06888168557536467
+"Logistic regression (engineered, L2)",per-user tau (dev),133,1203,0.03740648379052369
+"Logistic regression (engineered, L2)",per-user tau (dev),136,876,0.0502283105022831
+"Logistic regression (engineered, L2)",per-user tau (dev),137,3541,0.06721265179327873
+"Logistic regression (engineered, L2)",per-user tau (dev),138,12155,0.04607157548334019
+"Logistic regression (engineered, L2)",per-user tau (dev),139,1701,0.06701940035273368
+"Logistic regression (engineered, L2)",per-user tau (dev),147,1664,0.06490384615384616
+"Logistic regression (engineered, L2)",per-user tau (dev),150,911,0.04500548847420417
+"Logistic regression (engineered, L2)",per-user tau (dev),151,2052,0.03996101364522417
+"Logistic regression (engineered, L2)",per-user tau (dev),152,106,0.11320754716981132
+"Logistic regression (engineered, L2)",per-user tau (dev),154,3983,0.041677127793120765
+"Logistic regression (engineered, L2)",per-user tau (dev),160,1332,0.0472972972972973
+"Logistic regression (engineered, L2)",per-user tau (dev),162,1947,0.03800719054956343
+"Logistic regression (engineered, L2)",per-user tau (dev),164,193,0.025906735751295335
+"Logistic regression (engineered, L2)",per-user tau (dev),168,1472,0.07336956521739131
+"Logistic regression (engineered, L2)",per-user tau (dev),169,12,0.0
+"Logistic regression (engineered, L2)",per-user tau (dev),179,2607,0.05677023398542386
+"Logistic regression (engineered, L2)",per-user tau (dev),180,752,0.057180851063829786
+"Logistic regression (engineered, L2)",per-user tau (dev),186,657,0.0730593607305936
+"Logistic regression (engineered, L2)",per-user tau (dev),187,949,0.03477344573234984
+"Logistic regression (engineered, L2)",per-user tau (dev),188,1045,0.09473684210526316
+"Logistic regression (engineered, L2)",per-user tau (dev),189,524,0.07442748091603053
+"Logistic regression (engineered, L2)",per-user tau (dev),192,5070,0.05581854043392505
+"Logistic regression (engineered, L2)",per-user tau (dev),194,140,0.07142857142857142
+"Logistic regression (engineered, L2)",per-user tau (dev),196,1556,0.09254498714652956
+"Logistic regression (engineered, L2)",per-user tau (dev),202,1278,0.03129890453834116
+"Logistic regression (engineered, L2)",per-user tau (dev),203,2342,0.09735269000853972
+"Logistic regression (engineered, L2)",per-user tau (dev),204,3504,0.0639269406392694
+"Logistic regression (engineered, L2)",per-user tau (dev),205,648,0.05246913580246913
+"Logistic regression (engineered, L2)",per-user tau (dev),216,1193,0.04274937133277452
+"Logistic regression (engineered, L2)",per-user tau (dev),221,2198,0.059144676979071886
+"Logistic regression (engineered, L2)",per-user tau (dev),226,1605,0.06728971962616823
+"Logistic regression (engineered, L2)",per-user tau (dev),227,1315,0.03269961977186312
+"Logistic regression (engineered, L2)",per-user tau (dev),229,1728,0.04282407407407408
+"Logistic regression (engineered, L2)",per-user tau (dev),231,647,0.0695517774343122
+"Logistic regression (engineered, L2)",per-user tau (dev),239,49,0.061224489795918366
+"Logistic regression (engineered, L2)",per-user tau (dev),240,0,
+"Logistic regression (engineered, L2)",per-user tau (dev),244,1296,0.05324074074074074
+"Logistic regression (engineered, L2)",per-user tau (dev),246,885,0.014689265536723164
+"Logistic regression (engineered, L2)",per-user tau (dev),247,2762,0.0445329471397538
+"Logistic regression (engineered, L2)",per-user tau (dev),248,447,0.03803131991051454
+"Logistic regression (engineered, L2)",per-user tau (dev),249,355,0.022535211267605635
+"Logistic regression (engineered, L2)",per-user tau (dev),252,1874,0.02774813233724653
+"Logistic regression (engineered, L2)",per-user tau (dev),254,3192,0.05043859649122807
+"Logistic regression (engineered, L2)",per-user tau (dev),255,1777,0.03939223410241981
+"Logistic regression (engineered, L2)",per-user tau (dev),257,890,0.0696629213483146
+"Logistic regression (engineered, L2)",per-user tau (dev),258,34,0.029411764705882353
+"Logistic regression (engineered, L2)",per-user tau (dev),259,1841,0.06355241716458447
+"Logistic regression (engineered, L2)",per-user tau (dev),260,1828,0.05962800875273523
+"Logistic regression (engineered, L2)",per-user tau (dev),262,251,0.00796812749003984
+"Logistic regression (engineered, L2)",per-user tau (dev),263,1748,0.043478260869565216
+"Logistic regression (engineered, L2)",per-user tau (dev),267,1508,0.04973474801061008
+"Logistic regression (engineered, L2)",per-user tau (dev),268,7,0.0
+"Logistic regression (engineered, L2)",per-user tau (dev),269,4286,0.05342977134857676
+"Logistic regression (engineered, L2)",per-user tau (dev),270,1143,0.04199475065616798
+"Logistic regression (engineered, L2)",per-user tau (dev),271,390,0.06153846153846154
+"Logistic regression (engineered, L2)",per-user tau (dev),273,362,0.08287292817679558
+"Logistic regression (engineered, L2)",per-user tau (dev),276,592,0.03885135135135135
+"Logistic regression (engineered, L2)",per-user tau (dev),279,363,0.06336088154269973
+"Logistic regression (engineered, L2)",per-user tau (dev),280,616,0.06168831168831169
+"Logistic regression (engineered, L2)",per-user tau (dev),281,168,0.05357142857142857
+"Logistic regression (engineered, L2)",per-user tau (dev),283,568,0.03345070422535211
+"Logistic regression (engineered, L2)",per-user tau (dev),284,1670,0.043712574850299404
+"Logistic regression (engineered, L2)",per-user tau (dev),285,1580,0.035443037974683546
+"Logistic regression (engineered, L2)",per-user tau (dev),289,1572,0.035623409669211195
+"Logistic regression (engineered, L2)",per-user tau (dev),290,8543,0.02938077958562566
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),0,857,0.06417736289381563
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),5,4315,0.05214368482039398
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),6,1396,0.04727793696275072
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),11,1330,0.059398496240601506
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),12,465,0.11612903225806452
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),18,1261,0.029341792228390166
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),21,1107,0.045167118337850046
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),26,1964,0.057535641547861505
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),31,781,0.04481434058898848
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),33,1045,0.023923444976076555
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),37,519,0.019267822736030827
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),38,424,0.08018867924528301
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),39,1082,0.08687615526802218
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),41,959,0.08237747653806048
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),50,1959,0.042368555385400714
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),58,603,0.03482587064676617
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),60,695,0.09640287769784173
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),61,776,0.04896907216494845
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),64,514,0.0622568093385214
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),67,650,0.07076923076923076
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),68,2574,0.05128205128205128
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),71,2331,0.0622050622050622
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),73,642,0.1261682242990654
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),74,1398,0.056509298998569386
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),79,2848,0.08497191011235955
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),82,452,0.09292035398230089
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),83,550,0.08727272727272728
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),84,178,0.03932584269662921
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),87,1060,0.08113207547169811
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),91,960,0.06875
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),99,602,0.24750830564784054
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),102,868,0.08064516129032258
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),104,421,0.07125890736342043
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),107,624,0.09294871794871795
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),109,497,0.05835010060362173
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),112,5820,0.0429553264604811
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),114,719,0.048678720445062586
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),115,2292,0.04930191972076789
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),116,2879,0.055574852379298365
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),119,6471,0.05269664657703601
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),125,351,0.042735042735042736
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),128,13,0.0
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),131,1128,0.061170212765957445
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),133,1282,0.039781591263650544
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),136,891,0.052749719416386086
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),137,3365,0.06508172362555721
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),138,12471,0.05019645577740357
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),139,1619,0.06423718344657196
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),147,1343,0.05956813104988831
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),150,917,0.04580152671755725
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),151,2070,0.0391304347826087
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),152,87,0.11494252873563218
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),154,4348,0.04714811407543698
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),160,1303,0.0498848810437452
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),162,1981,0.03937405350832913
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),164,193,0.025906735751295335
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),168,1374,0.06040756914119359
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),169,82,0.04878048780487805
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),179,2573,0.05557714729887291
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),180,753,0.06374501992031872
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),186,609,0.07881773399014778
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),187,1307,0.047436878347360364
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),188,604,0.076158940397351
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),189,568,0.1056338028169014
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),192,4896,0.054330065359477125
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),194,140,0.07142857142857142
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),196,1392,0.08189655172413793
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),202,1247,0.03127506014434643
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),203,2156,0.07653061224489796
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),204,3019,0.055978800927459424
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),205,685,0.058394160583941604
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),216,1307,0.04284621270084162
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),221,2101,0.05473584007615421
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),226,1408,0.052556818181818184
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),227,1758,0.05858930602957907
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),229,1739,0.04370327774583094
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),231,641,0.0655226209048362
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),239,69,0.11594202898550725
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),240,21,0.09523809523809523
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),244,1203,0.038237738985868665
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),246,1207,0.029826014913007456
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),247,2788,0.04519368723098996
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),248,573,0.11343804537521815
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),249,448,0.04017857142857143
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),252,2071,0.032351521004345726
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),254,3226,0.05176689398636082
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),255,1778,0.04049493813273341
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),257,875,0.06971428571428571
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),258,41,0.04878048780487805
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),259,1834,0.064340239912759
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),260,1760,0.0659090909090909
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),262,363,0.013774104683195593
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),263,1837,0.04899292324442025
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),267,1508,0.04973474801061008
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),268,12,0.0
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),269,4237,0.05263157894736842
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),270,1161,0.04909560723514212
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),271,384,0.06510416666666667
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),273,359,0.08356545961002786
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),276,571,0.040280210157618214
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),279,361,0.06371191135734072
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),280,565,0.06371681415929203
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),281,166,0.05421686746987952
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),283,579,0.03454231433506045
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),284,1729,0.04626951995373048
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),285,1658,0.04101326899879373
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),289,1581,0.03731815306767868
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),290,9997,0.044913474042212666
+GRU + features,global tau (dev),0,798,0.042606516290726815
+GRU + features,global tau (dev),5,3927,0.04710975299210593
+GRU + features,global tau (dev),6,1204,0.0340531561461794
+GRU + features,global tau (dev),11,1123,0.028495102404274265
+GRU + features,global tau (dev),12,550,0.07636363636363637
+GRU + features,global tau (dev),18,1598,0.03316645807259074
+GRU + features,global tau (dev),21,1096,0.04105839416058394
+GRU + features,global tau (dev),26,1952,0.05327868852459016
+GRU + features,global tau (dev),31,985,0.048730964467005075
+GRU + features,global tau (dev),33,1568,0.047193877551020405
+GRU + features,global tau (dev),37,567,0.04585537918871252
+GRU + features,global tau (dev),38,382,0.06282722513089005
+GRU + features,global tau (dev),39,982,0.038696537678207736
+GRU + features,global tau (dev),41,771,0.055771725032425425
+GRU + features,global tau (dev),50,1824,0.029605263157894735
+GRU + features,global tau (dev),58,611,0.03273322422258593
+GRU + features,global tau (dev),60,552,0.06340579710144928
+GRU + features,global tau (dev),61,840,0.05952380952380952
+GRU + features,global tau (dev),64,442,0.038461538461538464
+GRU + features,global tau (dev),67,872,0.06880733944954129
+GRU + features,global tau (dev),68,2384,0.041107382550335574
+GRU + features,global tau (dev),71,2065,0.041646489104116224
+GRU + features,global tau (dev),73,576,0.057291666666666664
+GRU + features,global tau (dev),74,1447,0.06219765031098825
+GRU + features,global tau (dev),79,2392,0.061872909698996656
+GRU + features,global tau (dev),82,478,0.07112970711297072
+GRU + features,global tau (dev),83,510,0.06666666666666667
+GRU + features,global tau (dev),84,170,0.029411764705882353
+GRU + features,global tau (dev),87,782,0.0319693094629156
+GRU + features,global tau (dev),91,1234,0.07860615883306321
+GRU + features,global tau (dev),99,450,0.09777777777777778
+GRU + features,global tau (dev),102,798,0.07017543859649122
+GRU + features,global tau (dev),104,640,0.071875
+GRU + features,global tau (dev),107,633,0.08846761453396525
+GRU + features,global tau (dev),109,736,0.07336956521739131
+GRU + features,global tau (dev),112,5817,0.0421179302045728
+GRU + features,global tau (dev),114,684,0.04678362573099415
+GRU + features,global tau (dev),115,2288,0.05026223776223776
+GRU + features,global tau (dev),116,2697,0.047830923248053395
+GRU + features,global tau (dev),119,9758,0.06599713055954089
+GRU + features,global tau (dev),125,281,0.03558718861209965
+GRU + features,global tau (dev),128,14,0.0
+GRU + features,global tau (dev),131,999,0.05105105105105105
+GRU + features,global tau (dev),133,1452,0.046831955922865015
+GRU + features,global tau (dev),136,886,0.04966139954853273
+GRU + features,global tau (dev),137,3506,0.06617227609811752
+GRU + features,global tau (dev),138,12944,0.05083436341161928
+GRU + features,global tau (dev),139,1628,0.060810810810810814
+GRU + features,global tau (dev),147,2725,0.09394495412844037
+GRU + features,global tau (dev),150,849,0.04122497055359246
+GRU + features,global tau (dev),151,2176,0.04411764705882353
+GRU + features,global tau (dev),152,118,0.11016949152542373
+GRU + features,global tau (dev),154,4530,0.04812362030905077
+GRU + features,global tau (dev),160,1731,0.06874638937030618
+GRU + features,global tau (dev),162,2011,0.0417702635504724
+GRU + features,global tau (dev),164,200,0.04
+GRU + features,global tau (dev),168,1149,0.03568320278503046
+GRU + features,global tau (dev),169,337,0.04747774480712166
+GRU + features,global tau (dev),179,2543,0.05230043255996854
+GRU + features,global tau (dev),180,692,0.044797687861271675
+GRU + features,global tau (dev),186,640,0.06875
+GRU + features,global tau (dev),187,1134,0.042328042328042326
+GRU + features,global tau (dev),188,976,0.08913934426229508
+GRU + features,global tau (dev),189,506,0.07114624505928854
+GRU + features,global tau (dev),192,5210,0.055854126679462573
+GRU + features,global tau (dev),194,133,0.06766917293233082
+GRU + features,global tau (dev),196,1306,0.058958652373660034
+GRU + features,global tau (dev),202,1335,0.03295880149812734
+GRU + features,global tau (dev),203,1831,0.045876570180229385
+GRU + features,global tau (dev),204,3576,0.06263982102908278
+GRU + features,global tau (dev),205,726,0.0674931129476584
+GRU + features,global tau (dev),216,1208,0.04056291390728477
+GRU + features,global tau (dev),221,1937,0.05059370160041301
+GRU + features,global tau (dev),226,1510,0.05562913907284768
+GRU + features,global tau (dev),227,1676,0.03758949880668258
+GRU + features,global tau (dev),229,1874,0.05336179295624333
+GRU + features,global tau (dev),231,557,0.03590664272890485
+GRU + features,global tau (dev),239,60,0.06666666666666667
+GRU + features,global tau (dev),240,6,0.0
+GRU + features,global tau (dev),244,1321,0.06056018168054504
+GRU + features,global tau (dev),246,1498,0.04739652870493992
+GRU + features,global tau (dev),247,2744,0.041180758017492713
+GRU + features,global tau (dev),248,415,0.021686746987951807
+GRU + features,global tau (dev),249,350,0.02
+GRU + features,global tau (dev),252,2508,0.03787878787878788
+GRU + features,global tau (dev),254,2928,0.0389344262295082
+GRU + features,global tau (dev),255,1589,0.037130270610446825
+GRU + features,global tau (dev),257,730,0.04246575342465753
+GRU + features,global tau (dev),258,260,0.06153846153846154
+GRU + features,global tau (dev),259,1599,0.03564727954971857
+GRU + features,global tau (dev),260,2112,0.06581439393939394
+GRU + features,global tau (dev),262,1342,0.07078986587183309
+GRU + features,global tau (dev),263,1573,0.043865225683407505
+GRU + features,global tau (dev),267,1418,0.038787023977433006
+GRU + features,global tau (dev),268,5,0.0
+GRU + features,global tau (dev),269,4288,0.05550373134328358
+GRU + features,global tau (dev),270,1090,0.03211009174311927
+GRU + features,global tau (dev),271,330,0.03939393939393939
+GRU + features,global tau (dev),273,316,0.0759493670886076
+GRU + features,global tau (dev),276,729,0.04801097393689986
+GRU + features,global tau (dev),279,292,0.04794520547945205
+GRU + features,global tau (dev),280,809,0.08776266996291718
+GRU + features,global tau (dev),281,120,0.016666666666666666
+GRU + features,global tau (dev),283,537,0.03165735567970205
+GRU + features,global tau (dev),284,2419,0.0649028524183547
+GRU + features,global tau (dev),285,1643,0.041387705416920266
+GRU + features,global tau (dev),289,1504,0.024601063829787235
+GRU + features,global tau (dev),290,9335,0.035243706480985536
+GRU + features,per-user tau (dev),0,798,0.042606516290726815
+GRU + features,per-user tau (dev),5,4387,0.054479142922270345
+GRU + features,per-user tau (dev),6,1308,0.039755351681957186
+GRU + features,per-user tau (dev),11,1329,0.0526711813393529
+GRU + features,per-user tau (dev),12,550,0.07636363636363637
+GRU + features,per-user tau (dev),18,757,0.010568031704095112
+GRU + features,per-user tau (dev),21,1135,0.04581497797356828
+GRU + features,per-user tau (dev),26,2077,0.058738565238324505
+GRU + features,per-user tau (dev),31,604,0.018211920529801324
+GRU + features,per-user tau (dev),33,846,0.010638297872340425
+GRU + features,per-user tau (dev),37,486,0.03292181069958848
+GRU + features,per-user tau (dev),38,513,0.10526315789473684
+GRU + features,per-user tau (dev),39,1412,0.14093484419263455
+GRU + features,per-user tau (dev),41,1029,0.08843537414965986
+GRU + features,per-user tau (dev),50,1933,0.04086911536471805
+GRU + features,per-user tau (dev),58,611,0.03273322422258593
+GRU + features,per-user tau (dev),60,727,0.11004126547455295
+GRU + features,per-user tau (dev),61,786,0.05216284987277354
+GRU + features,per-user tau (dev),64,510,0.058823529411764705
+GRU + features,per-user tau (dev),67,897,0.07023411371237458
+GRU + features,per-user tau (dev),68,2513,0.046159968165539196
+GRU + features,per-user tau (dev),71,2304,0.05772569444444445
+GRU + features,per-user tau (dev),73,576,0.057291666666666664
+GRU + features,per-user tau (dev),74,1446,0.06224066390041494
+GRU + features,per-user tau (dev),79,3054,0.10117878192534381
+GRU + features,per-user tau (dev),82,624,0.1266025641025641
+GRU + features,per-user tau (dev),83,488,0.05942622950819672
+GRU + features,per-user tau (dev),84,119,0.008403361344537815
+GRU + features,per-user tau (dev),87,1069,0.0823199251637044
+GRU + features,per-user tau (dev),91,1234,0.07860615883306321
+GRU + features,per-user tau (dev),99,450,0.09777777777777778
+GRU + features,per-user tau (dev),102,915,0.09180327868852459
+GRU + features,per-user tau (dev),104,462,0.0735930735930736
+GRU + features,per-user tau (dev),107,677,0.09896602658788774
+GRU + features,per-user tau (dev),109,671,0.06855439642324888
+GRU + features,per-user tau (dev),112,5760,0.04131944444444444
+GRU + features,per-user tau (dev),114,634,0.050473186119873815
+GRU + features,per-user tau (dev),115,2170,0.04377880184331797
+GRU + features,per-user tau (dev),116,2987,0.060595915634415805
+GRU + features,per-user tau (dev),119,9758,0.06599713055954089
+GRU + features,per-user tau (dev),125,344,0.040697674418604654
+GRU + features,per-user tau (dev),128,9,0.0
+GRU + features,per-user tau (dev),131,1252,0.0694888178913738
+GRU + features,per-user tau (dev),133,1275,0.034509803921568626
+GRU + features,per-user tau (dev),136,736,0.04483695652173913
+GRU + features,per-user tau (dev),137,3438,0.06428155904595695
+GRU + features,per-user tau (dev),138,12337,0.04741833508956796
+GRU + features,per-user tau (dev),139,1685,0.06350148367952523
+GRU + features,per-user tau (dev),147,1749,0.06174957118353345
+GRU + features,per-user tau (dev),150,892,0.04820627802690583
+GRU + features,per-user tau (dev),151,2097,0.039103481163567
+GRU + features,per-user tau (dev),152,118,0.11016949152542373
+GRU + features,per-user tau (dev),154,4096,0.041015625
+GRU + features,per-user tau (dev),160,1402,0.05920114122681883
+GRU + features,per-user tau (dev),162,2012,0.041749502982107355
+GRU + features,per-user tau (dev),164,190,0.031578947368421054
+GRU + features,per-user tau (dev),168,1469,0.07215793056501021
+GRU + features,per-user tau (dev),169,0,
+GRU + features,per-user tau (dev),179,2768,0.06213872832369942
+GRU + features,per-user tau (dev),180,694,0.0446685878962536
+GRU + features,per-user tau (dev),186,640,0.06875
+GRU + features,per-user tau (dev),187,869,0.02991944764096663
+GRU + features,per-user tau (dev),188,938,0.08635394456289978
+GRU + features,per-user tau (dev),189,506,0.07114624505928854
+GRU + features,per-user tau (dev),192,5179,0.0552230160262599
+GRU + features,per-user tau (dev),194,130,0.05384615384615385
+GRU + features,per-user tau (dev),196,1487,0.0847343644922663
+GRU + features,per-user tau (dev),202,1286,0.03188180404354588
+GRU + features,per-user tau (dev),203,2305,0.09240780911062907
+GRU + features,per-user tau (dev),204,3599,0.06279522089469297
+GRU + features,per-user tau (dev),205,513,0.031189083820662766
+GRU + features,per-user tau (dev),216,1210,0.04049586776859504
+GRU + features,per-user tau (dev),221,2165,0.05496535796766744
+GRU + features,per-user tau (dev),226,1510,0.05562913907284768
+GRU + features,per-user tau (dev),227,1098,0.028233151183970857
+GRU + features,per-user tau (dev),229,1716,0.04487179487179487
+GRU + features,per-user tau (dev),231,645,0.06356589147286822
+GRU + features,per-user tau (dev),239,60,0.06666666666666667
+GRU + features,per-user tau (dev),240,2,0.0
+GRU + features,per-user tau (dev),244,1460,0.0821917808219178
+GRU + features,per-user tau (dev),246,1075,0.021395348837209303
+GRU + features,per-user tau (dev),247,2913,0.04909028492962582
+GRU + features,per-user tau (dev),248,415,0.021686746987951807
+GRU + features,per-user tau (dev),249,350,0.02
+GRU + features,per-user tau (dev),252,1829,0.028430836522689993
+GRU + features,per-user tau (dev),254,3265,0.050842266462480856
+GRU + features,per-user tau (dev),255,1748,0.04233409610983982
+GRU + features,per-user tau (dev),257,882,0.07142857142857142
+GRU + features,per-user tau (dev),258,98,0.05102040816326531
+GRU + features,per-user tau (dev),259,1857,0.06677436725901992
+GRU + features,per-user tau (dev),260,1797,0.05564830272676683
+GRU + features,per-user tau (dev),262,465,0.023655913978494623
+GRU + features,per-user tau (dev),263,1832,0.05021834061135371
+GRU + features,per-user tau (dev),267,1568,0.0548469387755102
+GRU + features,per-user tau (dev),268,5,0.0
+GRU + features,per-user tau (dev),269,4258,0.05519023015500235
+GRU + features,per-user tau (dev),270,1120,0.033928571428571426
+GRU + features,per-user tau (dev),271,382,0.05759162303664921
+GRU + features,per-user tau (dev),273,355,0.07605633802816901
+GRU + features,per-user tau (dev),276,513,0.03898635477582846
+GRU + features,per-user tau (dev),279,360,0.06388888888888888
+GRU + features,per-user tau (dev),280,682,0.07624633431085044
+GRU + features,per-user tau (dev),281,165,0.048484848484848485
+GRU + features,per-user tau (dev),283,607,0.039538714991762765
+GRU + features,per-user tau (dev),284,1790,0.044134078212290505
+GRU + features,per-user tau (dev),285,1615,0.04148606811145511
+GRU + features,per-user tau (dev),289,1627,0.04855562384757222
+GRU + features,per-user tau (dev),290,8521,0.029456636545006454
+GRU + features,rolling per-user tau (7 days),0,856,0.0630841121495327
+GRU + features,rolling per-user tau (7 days),5,4293,0.05264383880736082
+GRU + features,rolling per-user tau (7 days),6,1389,0.0482361411087113
+GRU + features,rolling per-user tau (7 days),11,1305,0.05134099616858238
+GRU + features,rolling per-user tau (7 days),12,430,0.11162790697674418
+GRU + features,rolling per-user tau (7 days),18,1148,0.023519163763066203
+GRU + features,rolling per-user tau (7 days),21,1110,0.043243243243243246
+GRU + features,rolling per-user tau (7 days),26,1999,0.058029014507253625
+GRU + features,rolling per-user tau (7 days),31,829,0.03618817852834741
+GRU + features,rolling per-user tau (7 days),33,1222,0.0220949263502455
+GRU + features,rolling per-user tau (7 days),37,515,0.036893203883495145
+GRU + features,rolling per-user tau (7 days),38,476,0.09033613445378151
+GRU + features,rolling per-user tau (7 days),39,1092,0.08882783882783883
+GRU + features,rolling per-user tau (7 days),41,952,0.07878151260504201
+GRU + features,rolling per-user tau (7 days),50,1961,0.041815400305966345
+GRU + features,rolling per-user tau (7 days),58,611,0.03600654664484452
+GRU + features,rolling per-user tau (7 days),60,695,0.09640287769784173
+GRU + features,rolling per-user tau (7 days),61,781,0.05505761843790013
+GRU + features,rolling per-user tau (7 days),64,493,0.060851926977687626
+GRU + features,rolling per-user tau (7 days),67,645,0.07751937984496124
+GRU + features,rolling per-user tau (7 days),68,2543,0.05072748721981911
+GRU + features,rolling per-user tau (7 days),71,2293,0.056694286960314
+GRU + features,rolling per-user tau (7 days),73,638,0.12695924764890282
+GRU + features,rolling per-user tau (7 days),74,1424,0.0625
+GRU + features,rolling per-user tau (7 days),79,2803,0.08348198358901178
+GRU + features,rolling per-user tau (7 days),82,444,0.09234234234234234
+GRU + features,rolling per-user tau (7 days),83,536,0.07835820895522388
+GRU + features,rolling per-user tau (7 days),84,173,0.04046242774566474
+GRU + features,rolling per-user tau (7 days),87,1059,0.07837582625118036
+GRU + features,rolling per-user tau (7 days),91,1053,0.07597340930674264
+GRU + features,rolling per-user tau (7 days),99,601,0.24625623960066556
+GRU + features,rolling per-user tau (7 days),102,881,0.08059023836549375
+GRU + features,rolling per-user tau (7 days),104,404,0.0594059405940594
+GRU + features,rolling per-user tau (7 days),107,619,0.09693053311793215
+GRU + features,rolling per-user tau (7 days),109,552,0.059782608695652176
+GRU + features,rolling per-user tau (7 days),112,5839,0.04315807501284467
+GRU + features,rolling per-user tau (7 days),114,657,0.0487062404870624
+GRU + features,rolling per-user tau (7 days),115,2208,0.04619565217391304
+GRU + features,rolling per-user tau (7 days),116,2901,0.05618752154429507
+GRU + features,rolling per-user tau (7 days),119,7126,0.05458882963794555
+GRU + features,rolling per-user tau (7 days),125,337,0.04154302670623145
+GRU + features,rolling per-user tau (7 days),128,9,0.0
+GRU + features,rolling per-user tau (7 days),131,1157,0.05704407951598963
+GRU + features,rolling per-user tau (7 days),133,1344,0.04092261904761905
+GRU + features,rolling per-user tau (7 days),136,825,0.048484848484848485
+GRU + features,rolling per-user tau (7 days),137,3251,0.06367271608735774
+GRU + features,rolling per-user tau (7 days),138,12512,0.05139066496163683
+GRU + features,rolling per-user tau (7 days),139,1590,0.0610062893081761
+GRU + features,rolling per-user tau (7 days),147,1648,0.05703883495145631
+GRU + features,rolling per-user tau (7 days),150,908,0.048458149779735685
+GRU + features,rolling per-user tau (7 days),151,2107,0.04034171808258187
+GRU + features,rolling per-user tau (7 days),152,109,0.11926605504587157
+GRU + features,rolling per-user tau (7 days),154,4340,0.0456221198156682
+GRU + features,rolling per-user tau (7 days),160,1259,0.056393963463065924
+GRU + features,rolling per-user tau (7 days),162,2042,0.043095004897159644
+GRU + features,rolling per-user tau (7 days),164,190,0.031578947368421054
+GRU + features,rolling per-user tau (7 days),168,1391,0.06326383896477354
+GRU + features,rolling per-user tau (7 days),169,215,0.06511627906976744
+GRU + features,rolling per-user tau (7 days),179,2704,0.058801775147928996
+GRU + features,rolling per-user tau (7 days),180,719,0.05006954102920723
+GRU + features,rolling per-user tau (7 days),186,668,0.07934131736526946
+GRU + features,rolling per-user tau (7 days),187,1272,0.04716981132075472
+GRU + features,rolling per-user tau (7 days),188,622,0.0707395498392283
+GRU + features,rolling per-user tau (7 days),189,567,0.09876543209876543
+GRU + features,rolling per-user tau (7 days),192,5148,0.05574980574980575
+GRU + features,rolling per-user tau (7 days),194,134,0.06716417910447761
+GRU + features,rolling per-user tau (7 days),196,1370,0.07153284671532846
+GRU + features,rolling per-user tau (7 days),202,1278,0.03129890453834116
+GRU + features,rolling per-user tau (7 days),203,2141,0.0751985053713218
+GRU + features,rolling per-user tau (7 days),204,2980,0.05469798657718121
+GRU + features,rolling per-user tau (7 days),205,645,0.05581395348837209
+GRU + features,rolling per-user tau (7 days),216,1319,0.04473085670962851
+GRU + features,rolling per-user tau (7 days),221,2088,0.05507662835249042
+GRU + features,rolling per-user tau (7 days),226,1502,0.0525965379494008
+GRU + features,rolling per-user tau (7 days),227,1604,0.05049875311720698
+GRU + features,rolling per-user tau (7 days),229,1761,0.049403747870528106
+GRU + features,rolling per-user tau (7 days),231,650,0.06615384615384616
+GRU + features,rolling per-user tau (7 days),239,69,0.11594202898550725
+GRU + features,rolling per-user tau (7 days),240,21,0.09523809523809523
+GRU + features,rolling per-user tau (7 days),244,1234,0.04781199351701783
+GRU + features,rolling per-user tau (7 days),246,1242,0.02818035426731079
+GRU + features,rolling per-user tau (7 days),247,2908,0.049174690508940855
+GRU + features,rolling per-user tau (7 days),248,559,0.08765652951699464
+GRU + features,rolling per-user tau (7 days),249,450,0.042222222222222223
+GRU + features,rolling per-user tau (7 days),252,2084,0.03502879078694818
+GRU + features,rolling per-user tau (7 days),254,3277,0.051876716509002135
+GRU + features,rolling per-user tau (7 days),255,1752,0.04337899543378995
+GRU + features,rolling per-user tau (7 days),257,863,0.0660486674391657
+GRU + features,rolling per-user tau (7 days),258,110,0.06363636363636363
+GRU + features,rolling per-user tau (7 days),259,1838,0.06256800870511425
+GRU + features,rolling per-user tau (7 days),260,1822,0.06476399560922064
+GRU + features,rolling per-user tau (7 days),262,560,0.030357142857142857
+GRU + features,rolling per-user tau (7 days),263,1867,0.05088377075522228
+GRU + features,rolling per-user tau (7 days),267,1557,0.05394990366088632
+GRU + features,rolling per-user tau (7 days),268,12,0.0
+GRU + features,rolling per-user tau (7 days),269,4229,0.053204067155355875
+GRU + features,rolling per-user tau (7 days),270,1141,0.040315512708150744
+GRU + features,rolling per-user tau (7 days),271,369,0.05420054200542006
+GRU + features,rolling per-user tau (7 days),273,356,0.07584269662921349
+GRU + features,rolling per-user tau (7 days),276,499,0.04208416833667335
+GRU + features,rolling per-user tau (7 days),279,358,0.06424581005586592
+GRU + features,rolling per-user tau (7 days),280,586,0.06655290102389079
+GRU + features,rolling per-user tau (7 days),281,165,0.048484848484848485
+GRU + features,rolling per-user tau (7 days),283,625,0.0416
+GRU + features,rolling per-user tau (7 days),284,1804,0.04434589800443459
+GRU + features,rolling per-user tau (7 days),285,1721,0.04357931435212086
+GRU + features,rolling per-user tau (7 days),289,1602,0.04307116104868914
+GRU + features,rolling per-user tau (7 days),290,10043,0.04590261873942049

@@ -1,0 +1,10 @@
+method,policy,test_regret,idle_apps_closed,users_regret_over_10pct,n_users,idle_energy_saved
+Recency rule (quit if idle > T),global tau (dev),0.06725888324873096,0.5356166879212971,0.0,2,0.14352235811041444
+Recency rule (quit if idle > T),per-user tau (dev),0.07410401509027216,0.625979231189652,0.0,2,0.19490388798514166
+Recency rule (quit if idle > T),rolling per-user tau (7 days),0.0804953560371517,0.3787575150300601,0.0,2,0.13986113791172478
+"Logistic regression (engineered, L2)",global tau (dev),0.06850853548966757,0.7555110220440882,0.0,2,0.4192833970326628
+"Logistic regression (engineered, L2)",per-user tau (dev),0.06891922130230477,0.7580615777008562,0.0,2,0.4195759426926985
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),0.0638066793374966,0.6281654217525962,0.0,2,0.29617645441265994
+GRU + features,global tau (dev),0.06276952563488261,0.7126981235197668,0.0,2,0.2727441845942809
+GRU + features,per-user tau (dev),0.06240998559769563,0.7116050282382947,0.0,2,0.28256776140974743
+GRU + features,rolling per-user tau (7 days),0.0627883136852896,0.6662415740572053,0.0,2,0.3615819438716661

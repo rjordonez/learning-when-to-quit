@@ -93,7 +93,7 @@ evaluate("Logistic regression (3 features)", m.decision_function(sc.transform(sm
 test_scores["LR (3 feat.)"] = m.decision_function(sc.transform(small_feats(te)))
 
 # ---------------- Method 1: Naive Bayes on bucketed features ----------------
-REC_BINS = [0, 5, 30, 120, 360, 1440]
+from features import REC_BINS, NUM, FRAC, lr_dense, lr_cats  # shared with quit_advisor.py
 CNT_BINS = [0, 1, 2, 4, 8, 16, 1e9]
 FRAC_BINS = [0, 0.02, 0.05, 0.1, 0.2, 0.4, 1.01]
 
@@ -120,22 +120,6 @@ llr = lambda X: nb.predict_log_proba(X)[:, 1] - nb.predict_log_proba(X)[:, 0]
 evaluate("Naive Bayes (bucketed features)", llr(Xdv), llr(Xte), rows); test_scores["Naive Bayes"] = llr(Xte)
 
 # ---------------- Method 2: L2 logistic regression with engineered features ----------------
-NUM = ["rec_min", "c1h", "c24h", "c7d", "mins_since_any"]
-FRAC = ["share", "hour_share", "trans_share", "day_frac", "is_last"]
-
-def lr_dense(d):
-    return np.column_stack([np.log1p(d[c]) for c in NUM] + [d[c] for c in FRAC])
-
-def lr_cats(d):
-    hb = (d.hour // 4).astype(int)  # 6 four-hour blocks
-    return pd.DataFrame({
-        "rec_bucket": np.digitize(d.rec_min, REC_BINS), "hour": d.hour, "dow": d.dow,
-        "app": d.app, "last_app": d.last_app,
-        "app_x_hourblock": d.app.astype(str) + "_" + hb.astype(str),
-        "app_x_last": d.app.astype(str) + "_" + d.last_app.astype(str),
-        "app_x_rec": d.app.astype(str) + "_" + np.digitize(d.rec_min, REC_BINS).astype(str),
-    })
-
 scd = StandardScaler().fit(lr_dense(tr))
 ohe = OneHotEncoder(handle_unknown="ignore", min_frequency=20).fit(lr_cats(tr))
 feat = lambda d: sp.hstack([sp.csr_matrix(scd.transform(lr_dense(d))), ohe.transform(lr_cats(d))]).tocsr()

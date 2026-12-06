@@ -1,0 +1,19 @@
+method,policy,user,quits,regret
+Recency rule (quit if idle > T),global tau (dev),0,2168,0.06734317343173432
+Recency rule (quit if idle > T),global tau (dev),1,984,0.06707317073170732
+Recency rule (quit if idle > T),per-user tau (dev),0,2752,0.07630813953488372
+Recency rule (quit if idle > T),per-user tau (dev),1,959,0.06777893639207508
+Recency rule (quit if idle > T),rolling per-user tau (7 days),0,1334,0.09145427286356822
+Recency rule (quit if idle > T),rolling per-user tau (7 days),1,927,0.06472491909385113
+"Logistic regression (engineered, L2)",global tau (dev),0,3171,0.07505518763796909
+"Logistic regression (engineered, L2)",global tau (dev),1,1281,0.05230288836846214
+"Logistic regression (engineered, L2)",per-user tau (dev),0,3195,0.07543035993740219
+"Logistic regression (engineered, L2)",per-user tau (dev),1,1274,0.05259026687598116
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),0,2413,0.06962287608785744
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),1,1270,0.05275590551181102
+GRU + features,global tau (dev),0,2930,0.06450511945392491
+GRU + features,global tau (dev),1,1244,0.058681672025723476
+GRU + features,per-user tau (dev),0,3046,0.06730137885751805
+GRU + features,per-user tau (dev),1,1120,0.049107142857142856
+GRU + features,rolling per-user tau (7 days),0,2758,0.0674401740391588
+GRU + features,rolling per-user tau (7 days),1,1144,0.051573426573426576

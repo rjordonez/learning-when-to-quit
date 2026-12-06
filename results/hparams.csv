@@ -8,10 +8,18 @@ Naive Bayes,alpha,0.1,0.530944574122841
 Naive Bayes,alpha,1.0,0.5309377969373199
 Naive Bayes,alpha,10.0,0.5308846359857015
 LR (engineered),C,0.001,0.5706725525081842
-LR (engineered),C,0.01,0.572720768769769
-LR (engineered),C,0.1,0.5704532546024055
-LR (engineered),C,1.0,0.5670569908042655
+LR (engineered),C,0.01,0.5727207949684292
+LR (engineered),C,0.1,0.5704934144609188
+LR (engineered),C,1.0,0.5677504587228855
 Gradient-boosted trees,"lr=0.1,leaves=31",31.0,0.5792392849887994
 Gradient-boosted trees,"lr=0.1,leaves=63",63.0,0.5782722755464457
 Gradient-boosted trees,"lr=0.05,leaves=63",63.0,0.5811156618443648
-Gradient-boosted trees,"lr=0.1,leaves=127",127.0,0.5754705273488852
+Gradient-boosted trees,"lr=0.1,leaves=127",127.0,0.575846862563962
+GRU (sequence only),"K=10,hidden=32",32.0,0.5455513749029506
+GRU (sequence only),"K=10,hidden=64",64.0,0.5458683713115582
+GRU (sequence only),"K=30,hidden=32",32.0,0.5593342401056496
+GRU (sequence only),"K=30,hidden=64",64.0,0.5603827440976652
+GRU + features,"K=10,hidden=32",32.0,0.5769389787701815
+GRU + features,"K=10,hidden=64",64.0,0.5770934890070952
+GRU + features,"K=30,hidden=32",32.0,0.5774911691751563
+GRU + features,"K=30,hidden=64",64.0,0.5770728925766946
