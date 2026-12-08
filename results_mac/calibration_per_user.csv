@@ -1,19 +1,19 @@
 method,policy,user,quits,regret
-Recency rule (quit if idle > T),global tau (dev),0,2168,0.06734317343173432
-Recency rule (quit if idle > T),global tau (dev),1,984,0.06707317073170732
+Recency rule (quit if idle > T),global tau (dev),0,2693,0.07538061641292239
+Recency rule (quit if idle > T),global tau (dev),1,3075,0.05853658536585366
 Recency rule (quit if idle > T),per-user tau (dev),0,2752,0.07630813953488372
-Recency rule (quit if idle > T),per-user tau (dev),1,959,0.06777893639207508
+Recency rule (quit if idle > T),per-user tau (dev),1,128,0.046875
 Recency rule (quit if idle > T),rolling per-user tau (7 days),0,1334,0.09145427286356822
-Recency rule (quit if idle > T),rolling per-user tau (7 days),1,927,0.06472491909385113
-"Logistic regression (engineered, L2)",global tau (dev),0,3171,0.07505518763796909
-"Logistic regression (engineered, L2)",global tau (dev),1,1281,0.05230288836846214
-"Logistic regression (engineered, L2)",per-user tau (dev),0,3195,0.07543035993740219
-"Logistic regression (engineered, L2)",per-user tau (dev),1,1274,0.05259026687598116
-"Logistic regression (engineered, L2)",rolling per-user tau (7 days),0,2413,0.06962287608785744
-"Logistic regression (engineered, L2)",rolling per-user tau (7 days),1,1270,0.05275590551181102
-GRU + features,global tau (dev),0,2930,0.06450511945392491
-GRU + features,global tau (dev),1,1244,0.058681672025723476
-GRU + features,per-user tau (dev),0,3046,0.06730137885751805
-GRU + features,per-user tau (dev),1,1120,0.049107142857142856
-GRU + features,rolling per-user tau (7 days),0,2758,0.0674401740391588
-GRU + features,rolling per-user tau (7 days),1,1144,0.051573426573426576
+Recency rule (quit if idle > T),rolling per-user tau (7 days),1,2105,0.040380047505938245
+"Logistic regression (engineered, L2)",global tau (dev),0,3256,0.0773955773955774
+"Logistic regression (engineered, L2)",global tau (dev),1,3424,0.05110981308411215
+"Logistic regression (engineered, L2)",per-user tau (dev),0,3244,0.07644882860665844
+"Logistic regression (engineered, L2)",per-user tau (dev),1,3453,0.052128583840139006
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),0,2458,0.06956875508543531
+"Logistic regression (engineered, L2)",rolling per-user tau (7 days),1,3338,0.04913121629718394
+GRU + features,global tau (dev),0,3124,0.07266325224071703
+GRU + features,global tau (dev),1,3388,0.05342384887839433
+GRU + features,per-user tau (dev),0,3167,0.07388695926744553
+GRU + features,per-user tau (dev),1,3217,0.04787068697544296
+GRU + features,rolling per-user tau (7 days),0,2566,0.06936866718628215
+GRU + features,rolling per-user tau (7 days),1,3244,0.049630086313193586

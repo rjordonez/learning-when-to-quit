@@ -1,25 +1,25 @@
 method,hparam,value,dev_prauc
-LR (3 features),C,0.01,0.6518053099509177
-LR (3 features),C,0.1,0.6517759502818392
-LR (3 features),C,1.0,0.6518261394447052
-LR (3 features),C,10.0,0.6518275816934384
-Naive Bayes,alpha,0.01,0.5866449717886036
-Naive Bayes,alpha,0.1,0.586513597554924
-Naive Bayes,alpha,1.0,0.5863686571100868
-Naive Bayes,alpha,10.0,0.5866167665195708
-LR (engineered),C,0.001,0.6617441530024606
-LR (engineered),C,0.01,0.6649180650607585
-LR (engineered),C,0.1,0.657064935374836
-LR (engineered),C,1.0,0.6443307397056717
-Gradient-boosted trees,"lr=0.1,leaves=31",31.0,0.6354681652824464
-Gradient-boosted trees,"lr=0.1,leaves=63",63.0,0.626343211532825
-Gradient-boosted trees,"lr=0.05,leaves=63",63.0,0.6369451318516162
-Gradient-boosted trees,"lr=0.1,leaves=127",127.0,0.6183654562623817
-GRU (sequence only),"K=10,hidden=32",32.0,0.5598750101045524
-GRU (sequence only),"K=10,hidden=64",64.0,0.5680524450607701
-GRU (sequence only),"K=30,hidden=32",32.0,0.5573245838954929
-GRU (sequence only),"K=30,hidden=64",64.0,0.5720528078630835
-GRU + features,"K=10,hidden=32",32.0,0.6395752348923669
-GRU + features,"K=10,hidden=64",64.0,0.6424156556729589
-GRU + features,"K=30,hidden=32",32.0,0.6394104180503885
-GRU + features,"K=30,hidden=64",64.0,0.6419689234430156
+LR (3 features),C,0.01,0.6910950058177168
+LR (3 features),C,0.1,0.6908464107697261
+LR (3 features),C,1.0,0.690811975119554
+LR (3 features),C,10.0,0.6908058448701879
+Naive Bayes,alpha,0.01,0.642438566128123
+Naive Bayes,alpha,0.1,0.6423242764759314
+Naive Bayes,alpha,1.0,0.642313873790605
+Naive Bayes,alpha,10.0,0.6426763943991389
+LR (engineered),C,0.001,0.7130361284982122
+LR (engineered),C,0.01,0.7094804171469267
+LR (engineered),C,0.1,0.7034323909834725
+LR (engineered),C,1.0,0.6938013648600629
+Gradient-boosted trees,"lr=0.1,leaves=31",31.0,0.6832442524054898
+Gradient-boosted trees,"lr=0.1,leaves=63",63.0,0.6623419415419557
+Gradient-boosted trees,"lr=0.05,leaves=63",63.0,0.6875438992235025
+Gradient-boosted trees,"lr=0.1,leaves=127",127.0,0.6625552515731049
+GRU (sequence only),"K=10,hidden=32",32.0,0.6773935366268674
+GRU (sequence only),"K=10,hidden=64",64.0,0.6598055952062343
+GRU (sequence only),"K=30,hidden=32",32.0,0.6792740245022982
+GRU (sequence only),"K=30,hidden=64",64.0,0.6597962364164264
+GRU + features,"K=10,hidden=32",32.0,0.7070057061777781
+GRU + features,"K=10,hidden=64",64.0,0.6969088789754263
+GRU + features,"K=30,hidden=32",32.0,0.7069255594503823
+GRU + features,"K=30,hidden=64",64.0,0.6970816836125581
