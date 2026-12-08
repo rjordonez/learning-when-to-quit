@@ -460,14 +460,23 @@ Finder (allowlist), predicted that a browser and a chat app would be reused, and
 idle apps under $e_{\min}$, so it recommended no quits at that moment.
 
 \section{Discussion}
-% TODO: Look through results/dev_error_sample.csv yourselves and rewrite this section in your
-% own words, adding 2-3 concrete example errors. The patterns below come from the aggregate
-% statistics printed by error_analysis.py (LSApp dev set).
 \textbf{Error analysis (midterm, LSApp dev).} (1) \emph{Recently used apps that the user is done
 with}: 30\% of examples idle $<$5 minutes are false positives. These are cheap errors but limit
 savings. (2) \emph{Externally triggered reuse}: we miss 68\% of Gmail reuses and 50\% of Contacts
 reuses; a new email or call makes reopening unpredictable from usage alone. (3) \emph{Unusual
 times}: when an app was never used at the current hour, the model misses 96\% of its reuses.
+
+Three errors from a random sample of 60 LSApp dev errors show what these look like.
+\emph{Pattern 1:} at 10\,pm a user had switched away from Chrome 28 seconds earlier, after 38
+opens that day. The LR gave it a 0.96 chance of reuse, so it would keep Chrome, but the user never
+came back within 30 minutes. Everything the model sees says ``heavy use, right now''; nothing tells
+it the user just finished for the night. \emph{Pattern 2:} another user's phone-call screen
+(Android In Call UI) had been idle for 19 minutes at 7\,am. The model scored it 0.58, just under
+the threshold, so it would quit it, and a call came in. Whether a call or an email arrives depends
+on other people, which usage history cannot predict. \emph{Pattern 3:} a user opened Maps at
+6\,am after more than 15 hours away from it. Only 3\% of their Maps use had been at that hour, so
+the model gave it a 0.09 chance and would have quit it. The user was probably heading out
+somewhere new; with five opens in the previous day there is no routine to learn from.
 
 \begin{table}[t]
 \centering\small
@@ -506,7 +515,16 @@ offline data has no list of running apps, so we approximate it with apps used in
 hours; the advisor sees the true list. We validated power-log energy against battery drain on
 both Macs, but only for 14.5 and 29.5 hours on battery, and the match is much weaker on Mac~2
 (Spearman 0.77 vs.\ 0.92); savings in watts are estimates.
-% TODO: add anything else you want to discuss (e.g. what you would do with more time).
+\textbf{With more time.} (1) Run the advisor in recommend-only mode on both Macs for several
+weeks and measure its real regret and battery savings, instead of replaying past data. (2) Train
+for the goal we actually care about: the trees save the most energy at 7.5--10\% regret despite a
+lower PR-AUC, so weighting each example by the energy at stake should help. (3) Leave the live
+logger running for weeks to capture the true list of running apps and notification and Dock-badge
+events, the signals pattern 2 needs. (4) Recruit more Mac users, so per-user calibration has
+enough data to be tested fairly. (5) Count the cost of a wrong quit, such as relaunch energy, wait
+time and lost state, rather than treating every regretted quit the same. (6) On machines like
+Mac~2, where apps draw only 22\% of the battery, power management has to look beyond apps, for
+example at display brightness.
 
 \section{Conclusion}
 Learned models beat the quit-if-idle rule a user would write on every dataset. On LSApp a GRU over
@@ -519,7 +537,14 @@ reopened, so the trade-off is steep below 7.5\% regret; and the energy floor mus
 whole day, not its last few minutes. Our advisor runs the model on a real Mac for about 0.3\,s of
 CPU every 10 minutes.
 
-% TODO: contributions of each team member, if the course requires it.
+\textbf{Contributions.} Pranet Jagtap provided Mac~1's data and, for the final report, wrote the
+Mac data extractor, the GRU, the calibration study, the battery check on Mac~1, the policy
+replay with the energy floor, the on-device advisor and the first draft of this report. Rex
+Ordonez wrote the midterm code and report on LSApp, provided Mac~2's data, refreshed it for the
+final report, reran the Mac experiments with it, ran the battery check on Mac~2 and updated the
+Mac results throughout.
+% CHECK: confirm this split with each other, especially who did which parts of the midterm
+% (the Nov 2 commit adding the Mac pipeline and energy evaluation was made through a Claude session).
 
 \bibliography{main}
 \bibliographystyle{icml2021}
