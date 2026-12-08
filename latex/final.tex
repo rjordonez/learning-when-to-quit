@@ -30,6 +30,19 @@
 \vskip 0.3in
 ]
 
+\begin{abstract}
+Idle apps on a laptop keep using power, but quitting an app the user is about to reopen costs a
+relaunch. We predict, every 10 minutes and for each open app, whether it will be brought to the
+foreground in the next 30 minutes, and quit the apps unlikely to be reused. We compare usage
+heuristics, logistic regression with engineered features, Naive Bayes, boosted trees and a GRU
+over recent app opens on the LSApp and Tsinghua datasets and on two months of our own Mac Screen
+Time and power-log data. Learned models beat the ``quit if idle'' rule everywhere: on LSApp the GRU
+with features closes 75.8\% of idle apps at 5\% regret versus 54.5\%, and on our Macs the
+engineered logistic regression saves 38\% of idle-app energy at 7.5\% regret versus 18\%. The
+battery effect depends on the machine: about 12\% of the draw during use on one Mac and under 1\%
+on the other. Code and data: \url{https://github.com/rjordonez/learning-when-to-quit}.
+\end{abstract}
+
 \section{Introduction}
 Laptop users routinely leave many applications open for hours or days, and idle apps keep
 consuming CPU, GPU and memory in the background. Quitting them saves battery, but quitting an
@@ -38,27 +51,15 @@ usage-aware power manager: at each decision time $t$, for each open app $a$, a c
 predicts $p_{a,t} = P(a \text{ is brought to the foreground within the next } H = 30 \text{ min})$,
 and a policy quits apps with $p_{a,t} < \tau$ whose energy impact is high.
 
-% TODO: address the feedback you received on the midterm report here.
+\textbf{What changed since the midterm.} We extended both Macs' data to about two months with a
+new extractor, added a GRU over recent app opens, tested per-user and rolling calibration of
+$\tau$, checked power-log energy against measured battery drain, replayed the full quit policy,
+and built an on-device advisor that scores the running apps every 10 minutes.
 
-\textbf{What changed since the midterm.} (1) We wrote an extractor that re-reads the Screen Time
-and power-log databases macOS keeps and merges new rows into our dataset, extending both Macs to
-about two months of usage and 19--20 days of energy. (2) We added a sequence model, a small GRU over the
-user's most recent app opens. (3) We tested per-user and rolling calibration of the quit
-threshold $\tau$. (4) We checked the power log's per-app energy against measured battery drain
-and replayed the full quit policy, including its energy floor. (5) We built the actual product:
-an on-device advisor that scores the apps running on a Mac every 10 minutes and recommends (or
-gracefully performs) quits.
-
-\textbf{Results.} On LSApp \citep{aliannejadi2021}, the GRU with our engineered features closes
-the most not-reused apps at 5\% regret (75.8\%, vs.\ 75.3\% for the engineered logistic
-regression and 54.5\% for the ``quit if idle for $T$ minutes'' rule). On our Macs, where data is
-small, the engineered logistic regression has the best PR-AUC: at a matched 7.5\% regret it
-saves 38\% of the energy of apps that are not reopened, versus 18\% for the recency rule. App
-energy from the power log tracks measured battery drain (Spearman 0.92 on Mac~1, 0.77 on Mac~2).
-On Mac~1 the model would lower the average draw during use by about 12\%, but on Mac~2, whose
-draw is dominated by the display and system, by under 1\%. Per-user calibration of $\tau$ did
-\emph{not} help: with little data per user it increased regret. The advisor costs about 0.3\,s
-of CPU per 10-minute decision.
+\textbf{Results.} Learned models beat the ``quit if idle'' rule on every dataset. On LSApp
+\citep{aliannejadi2021} the GRU with our features closes the most idle apps at 5\% regret (75.8\%
+vs.\ 54.5\%); on our Macs the engineered LR saves 38\% of idle-app energy at 7.5\% regret (rule:
+18\%). Per-user calibration did \emph{not} help.
 
 \section{Related Work}
 Android's Adaptive Battery uses a neural network to predict which apps a user will open in the
@@ -204,52 +205,6 @@ last week, and it then uses the rolling policy on its own logged predictions. It
 weekly and can register itself to start at login (a per-user LaunchAgent; no admin rights).
 
 \section{Experiments}\label{sec:exp}
-\begin{table}[t]
-\centering\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lcccc}
-\toprule
-Method & Dev & Test & Test & Idle closed \\
-       & PR-AUC & PR-AUC & F1 & @5\% regret \\
-\midrule
-Recency rule            & .469 & .468 & .494 & 54.5\% \\
-Most freq.\ used        & .427 & .427 & .462 & 46.4\% \\
-LR (3 features)         & .540 & .537 & .529 & 67.8\% \\
-\midrule
-Naive Bayes             & .531 & .534 & .531 & 70.8\% \\
-LR (engineered)         & .573 & .574 & .551 & 75.3\% \\
-\quad w/o interactions  & .567 & .567 & .551 & 74.6\% \\
-Boosted trees           & \textbf{.581} & \textbf{.583} & .557 & 75.2\% \\
-GRU (seq.\ only)       & .560 & .559 & .543 & 70.5\% \\
-GRU + features          & .578 & .578 & \textbf{.558} & \textbf{75.8\%} \\
-\bottomrule
-\end{tabular}
-\caption{LSApp results. Realized test regret was 5.0--5.2\% for every method.}
-\label{tab:main}
-\end{table}
-
-\begin{table}[t]
-\centering\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lcccc}
-\toprule
-Method & Dev & Test & Test & Idle closed \\
-       & PR-AUC & PR-AUC & F1 & @5\% regret \\
-\midrule
-Recency rule            & .338 & .324 & .413 & 81.6\% \\
-Most freq.\ used        & .404 & .381 & .410 & 76.1\% \\
-LR (3 features)         & .486 & .472 & .478 & 86.5\% \\
-\midrule
-Naive Bayes             & .433 & .422 & .434 & 74.1\% \\
-LR (engineered)         & .517 & .497 & \textbf{.493} & \textbf{89.6\%} \\
-\quad w/o interactions  & .509 & .489 & .487 & 89.3\% \\
-Boosted trees           & \textbf{.526} & \textbf{.504} & .492 & 89.0\% \\
-\bottomrule
-\end{tabular}
-\caption{Tsinghua results (200 users, midterm run). Realized test regret was 4.6--5.2\%, except
-3.5\% for Naive Bayes.}
-\label{tab:tsinghua}
-\end{table}
 
 \begin{table}[t]
 \centering\small
@@ -301,8 +256,9 @@ histories helped the sequence-only GRU ($K{=}30$ vs.\ 10: +0.015 dev PR-AUC) but
 features, which already sees counts over the past day and week.
 
 \textbf{Tsinghua.} The same ordering of learned models over heuristics holds
-(Table~\ref{tab:tsinghua}, Figure~\ref{fig:curves}b): boosted trees and the engineered LR reach
-test PR-AUC 0.504 and 0.497, versus 0.381 for the best heuristic. Most-frequently-used beats the
+(Figure~\ref{fig:curves}b; midterm run, 200 users): boosted trees and the engineered LR reach
+test PR-AUC 0.504 and 0.497 and close 89\% of idle apps at 5\% regret, versus 0.381 PR-AUC for the
+best heuristic. Most-frequently-used beats the
 recency rule, likely because apps that sync constantly look both frequent and recent in a traffic
 log, and Naive Bayes' dev-tuned threshold transfers poorly to test (3.5\% realized regret).
 
@@ -450,14 +406,9 @@ what remains rises (7.8\% to 12.2\%) even though there are far fewer regretted q
 advisor uses this setting. The same holds for the GRU (regretted 3.51 to 1.43 per hour, savings
 37.9\% to 35.9\%).
 
-\textbf{Cost.} Scoring one decision (about 10 open apps) takes 0.01\,ms for the recency rule,
-0.5\,ms for the GRU's forward pass, 7\,ms for the engineered LR including building its sparse
-features, and 25\,ms for the trees. End to end, one advisor decision (reading Screen Time and the
-power log, listing running apps, \texttt{pmset}, scoring) takes 0.3--0.5\,s wall-clock and
-0.3\,s of CPU on Mac~1, about 0.05\% of one core at one decision per 10 minutes. In a live run it
-kept a music app and an app doing background work (both holding power assertions), the frontmost app and
-Finder (allowlist), predicted that a browser and a chat app would be reused, and found the other
-idle apps under $e_{\min}$, so it recommended no quits at that moment.
+\textbf{Cost.} Scoring one decision (about 10 open apps) takes 7\,ms for the engineered LR,
+0.5\,ms for the GRU and 25\,ms for the trees. A full advisor decision, including reading Screen
+Time and the power log, takes about 0.3\,s of CPU on Mac~1, or 0.05\% of one core.
 
 \section{Discussion}
 \textbf{Error analysis (midterm, LSApp dev).} (1) \emph{Recently used apps that the user is done
@@ -466,17 +417,18 @@ savings. (2) \emph{Externally triggered reuse}: we miss 68\% of Gmail reuses and
 reuses; a new email or call makes reopening unpredictable from usage alone. (3) \emph{Unusual
 times}: when an app was never used at the current hour, the model misses 96\% of its reuses.
 
-Three errors from a random sample of 60 LSApp dev errors show what these look like.
-\emph{Pattern 1:} at 10\,pm a user had switched away from Chrome 28 seconds earlier, after 38
-opens that day. The LR gave it a 0.96 chance of reuse, so it would keep Chrome, but the user never
-came back within 30 minutes. Everything the model sees says ``heavy use, right now''; nothing tells
-it the user just finished for the night. \emph{Pattern 2:} another user's phone-call screen
-(Android In Call UI) had been idle for 19 minutes at 7\,am. The model scored it 0.58, just under
-the threshold, so it would quit it, and a call came in. Whether a call or an email arrives depends
-on other people, which usage history cannot predict. \emph{Pattern 3:} a user opened Maps at
-6\,am after more than 15 hours away from it. Only 3\% of their Maps use had been at that hour, so
-the model gave it a 0.09 chance and would have quit it. The user was probably heading out
-somewhere new; with five opens in the previous day there is no routine to learn from.
+\textbf{Error analysis (final model, Mac dev).} We repeated the analysis on the model the advisor
+runs, the engineered LR, at its best-F1 dev threshold on our Macs (473 false positives and 405
+misses in 6,842 dev examples), reading 40 errors sampled at random
+(\texttt{results\_mac/dev\_error\_sample\_final.csv}). The false positives sit in the apps we use
+most: Safari, Arc, Claude and Messages make up 65\% of them. A typical one is Safari at 2:36\,am,
+last used six minutes earlier after 33 opens that day. The model is confident it will be reused,
+but nothing was reopened for the next 30 minutes. Usage counts cannot see that a session has ended, the same gap as pattern (1)
+on LSApp. The misses split two ways. Some are apps with almost no history: Photo Booth, opened
+twice in a week, was reopened 2.5 minutes after we closed it, and the model had nothing to go on.
+Others are reuses started from outside the app: Preview sat idle for 11 hours with no use at that
+hour, then came back at 1:46\,pm, almost certainly because a PDF was opened from a browser or
+Finder. This is pattern (2) again, now caused by files instead of notifications.
 
 \begin{table}[t]
 \centering\small
@@ -515,6 +467,7 @@ offline data has no list of running apps, so we approximate it with apps used in
 hours; the advisor sees the true list. We validated power-log energy against battery drain on
 both Macs, but only for 14.5 and 29.5 hours on battery, and the match is much weaker on Mac~2
 (Spearman 0.77 vs.\ 0.92); savings in watts are estimates.
+
 \textbf{With more time.} (1) Run the advisor in recommend-only mode on both Macs for several
 weeks and measure its real regret and battery savings, instead of replaying past data. (2) Train
 for the goal we actually care about: the trees save the most energy at 7.5--10\% regret despite a
@@ -543,8 +496,6 @@ replay with the energy floor, the on-device advisor and the first draft of this 
 Ordonez wrote the midterm code and report on LSApp, provided Mac~2's data, refreshed it for the
 final report, reran the Mac experiments with it, ran the battery check on Mac~2 and updated the
 Mac results throughout.
-% CHECK: confirm this split with each other, especially who did which parts of the midterm
-% (the Nov 2 commit adding the Mac pipeline and energy evaluation was made through a Claude session).
 
 \bibliography{main}
 \bibliographystyle{icml2021}
