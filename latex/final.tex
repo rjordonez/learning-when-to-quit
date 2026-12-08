@@ -16,6 +16,8 @@
 
 \usepackage[accepted]{icml2021}
 
+\icmltitlerunning{Learning When to Quit: Usage-Aware Power Management for macOS}
+
 \begin{document}
 
 \twocolumn[
@@ -205,6 +207,30 @@ last week, and it then uses the rolling policy on its own logged predictions. It
 weekly and can register itself to start at login (a per-user LaunchAgent; no admin rights).
 
 \section{Experiments}\label{sec:exp}
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Method & Dev & Test & Test & Idle closed \\
+       & PR-AUC & PR-AUC & F1 & @5\% regret \\
+\midrule
+Recency rule            & .469 & .468 & .494 & 54.5\% \\
+Most freq.\ used        & .427 & .427 & .462 & 46.4\% \\
+LR (3 features)         & .540 & .537 & .529 & 67.8\% \\
+\midrule
+Naive Bayes             & .531 & .534 & .531 & 70.8\% \\
+LR (engineered)         & .573 & .574 & .551 & 75.3\% \\
+\quad w/o interactions  & .567 & .567 & .551 & 74.6\% \\
+Boosted trees           & \textbf{.581} & \textbf{.583} & .557 & 75.2\% \\
+GRU (seq.\ only)       & .560 & .559 & .543 & 70.5\% \\
+GRU + features          & .578 & .578 & \textbf{.558} & \textbf{75.8\%} \\
+\bottomrule
+\end{tabular}
+\caption{LSApp results. Realized test regret was 5.0--5.2\% for every method.}
+\label{tab:main}
+\end{table}
+
 
 \begin{table}[t]
 \centering\small
@@ -258,9 +284,7 @@ features, which already sees counts over the past day and week.
 \textbf{Tsinghua.} The same ordering of learned models over heuristics holds
 (Figure~\ref{fig:curves}b; midterm run, 200 users): boosted trees and the engineered LR reach
 test PR-AUC 0.504 and 0.497 and close 89\% of idle apps at 5\% regret, versus 0.381 PR-AUC for the
-best heuristic. Most-frequently-used beats the
-recency rule, likely because apps that sync constantly look both frequent and recent in a traffic
-log, and Naive Bayes' dev-tuned threshold transfers poorly to test (3.5\% realized regret).
+best heuristic.
 
 \begin{table}[t]
 \centering\small
@@ -371,8 +395,7 @@ Mac~2 tells a different story. In 59 half-hour windows on battery (29.5\,h, char
 mean draw 10.4\,W) app energy still tracks battery energy, but more loosely: Spearman 0.77, Pearson
 0.47 ($p<10^{-3}$). The fit gives an 8.2\,W baseline and 4.0\,nJ per unit, with apps accounting
 for only 22\% of the drain. Most of this Mac's battery goes to the display and system, so the same
-policy saves just 0.07\,W over its 40 active test hours, 0.7\% of the draw, at 5.8\% regret. How
-much quitting idle apps helps depends on how much of a machine's power its apps use.
+policy saves just 0.07\,W over its 40 active test hours, 0.7\% of the draw, at 5.8\% regret.
 
 \begin{table}[t]
 \centering\small
@@ -403,8 +426,7 @@ savings nearly halve. A floor on the app's \emph{24-hour} average works better: 
 regretted quits by 58\% (3.69 to 1.56 per hour) and flagged ones by 73\%, for 2 points of savings.
 Because it removes mostly low-energy quits that were rarely regretted, the regret \emph{rate} of
 what remains rises (7.8\% to 12.2\%) even though there are far fewer regretted quits per hour. The
-advisor uses this setting. The same holds for the GRU (regretted 3.51 to 1.43 per hour, savings
-37.9\% to 35.9\%).
+advisor uses this setting.
 
 \textbf{Cost.} Scoring one decision (about 10 open apps) takes 7\,ms for the engineered LR,
 0.5\,ms for the GRU and 25\,ms for the trees. A full advisor decision, including reading Screen
@@ -419,8 +441,7 @@ times}: when an app was never used at the current hour, the model misses 96\% of
 
 \textbf{Error analysis (final model, Mac dev).} We repeated the analysis on the model the advisor
 runs, the engineered LR, at its best-F1 dev threshold on our Macs (473 false positives and 405
-misses in 6,842 dev examples), reading 40 errors sampled at random
-(\texttt{results\_mac/dev\_error\_sample\_final.csv}). The false positives sit in the apps we use
+misses in 6,842 dev examples), reading 40 errors sampled at random. The false positives sit in the apps we use
 most: Safari, Arc, Claude and Messages make up 65\% of them. A typical one is Safari at 2:36\,am,
 last used six minutes earlier after 33 opens that day. The model is confident it will be reused,
 but nothing was reopened for the next 30 minutes. Usage counts cannot see that a session has ended, the same gap as pattern (1)
@@ -468,16 +489,11 @@ hours; the advisor sees the true list. We validated power-log energy against bat
 both Macs, but only for 14.5 and 29.5 hours on battery, and the match is much weaker on Mac~2
 (Spearman 0.77 vs.\ 0.92); savings in watts are estimates.
 
-\textbf{With more time.} (1) Run the advisor in recommend-only mode on both Macs for several
-weeks and measure its real regret and battery savings, instead of replaying past data. (2) Train
-for the goal we actually care about: the trees save the most energy at 7.5--10\% regret despite a
-lower PR-AUC, so weighting each example by the energy at stake should help. (3) Leave the live
-logger running for weeks to capture the true list of running apps and notification and Dock-badge
-events, the signals pattern 2 needs. (4) Recruit more Mac users, so per-user calibration has
-enough data to be tested fairly. (5) Count the cost of a wrong quit, such as relaunch energy, wait
-time and lost state, rather than treating every regretted quit the same. (6) On machines like
-Mac~2, where apps draw only 22\% of the battery, power management has to look beyond apps, for
-example at display brightness.
+\textbf{With more time.} We would run the advisor in recommend-only mode for weeks to measure
+real regret and savings, weight training examples by the energy at stake (the trees' energy results
+suggest this helps), log notifications and Dock badges for pattern (2), and recruit more Mac users
+so per-user calibration can be tested fairly. On machines like Mac~2, power management also has to
+look beyond apps, for example at display brightness.
 
 \section{Conclusion}
 Learned models beat the quit-if-idle rule a user would write on every dataset. On LSApp a GRU over
@@ -487,8 +503,7 @@ the rule at a matched 7.5\% regret. That is about 12\% of the measured battery d
 Mac~1 but under 1\% on Mac~2, where the display and system use most of the power. Two lessons surprised us: a regret target set on past data
 drifts with the user's schedule, and the energy worth saving sits in the apps most likely to be
 reopened, so the trade-off is steep below 7.5\% regret; and the energy floor must look at an app's
-whole day, not its last few minutes. Our advisor runs the model on a real Mac for about 0.3\,s of
-CPU every 10 minutes.
+whole day, not its last few minutes.
 
 \textbf{Contributions.} Pranet Jagtap provided Mac~1's data and, for the final report, wrote the
 Mac data extractor, the GRU, the calibration study, the battery check on Mac~1, the policy
