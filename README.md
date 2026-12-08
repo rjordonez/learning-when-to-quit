@@ -59,7 +59,11 @@ python energy_eval.py results_mac/scores.parquet results_mac \
     training-sets/mac-sanitized training-sets/mac-sanitized-rex     # energy saved vs regret
 python calibrate.py results_mac/                                   # threshold policies, with energy
 python battery_check.py training-sets/mac-sanitized results_mac/   # power-log energy vs battery drain
+mkdir -p results_mac/battery_rex && \
+python battery_check.py training-sets/mac-sanitized-rex results_mac/battery_rex/   # same check on Mac 2
 python policy_eval.py results_mac/ training-sets/mac-sanitized training-sets/mac-sanitized-rex  # energy floor
+python plot_curves.py results_mac/ latex/curves_mac_final.pdf    # Figure 2 (Mac curves)
+python error_sample_mac.py data/mac_examples.parquet results_mac/  # final-model error analysis (40 dev errors)
 ```
 
 Outputs in `results_mac/`: `metrics.csv`, `hparams.csv`, `latency.csv`, `dataset_stats.csv`,

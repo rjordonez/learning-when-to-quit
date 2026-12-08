@@ -16,7 +16,7 @@
 
 \usepackage[accepted]{icml2021}
 
-\icmltitlerunning{Learning When to Quit: Usage-Aware Power Management for macOS}
+\icmltitlerunning{Learning When to Quit}
 
 \begin{document}
 
@@ -73,7 +73,13 @@ signals \citep{shin2012}; \citet{parate2013} predict the next app to prefetch it
 the mirror image of our task; \citet{baezayates2015} combine engineered and session features
 for personalized next-app classification; and \citet{aliannejadi2021} use neural sequence models
 on LSApp. Common challenges are cold start, sparse per-user data and heavy dependence on the last
-few apps used. This work targets phones and ranking accuracy, not an energy/regret trade-off.
+few apps used. \citet{yan2012} predict launches to preload apps before the user opens them,
+and \citet{shen2019} learn usage sequences with deep reinforcement learning, the closest to our
+GRU. \citet{pathak2012} show that per-app energy must be attributed from system-wide
+measurements, which is why we check the power log against the battery. These works target phones
+and ranking accuracy. We decide when to \emph{quit} apps on a laptop, trade energy saved against
+regret, and find that on small personal data a linear model with good features matches a sequence
+model.
 
 \section{Dataset and Evaluation}\label{sec:data}
 \textbf{LSApp.} LSApp \citep{aliannejadi2021} contains 3.66M app events (open, close,
@@ -192,19 +198,16 @@ reopenings arrive in correlated bursts, so it either barely moved or collapsed t
 \textbf{The advisor (new).} \texttt{quit\_advisor.py} turns the model into the system the
 proposal describes. Every 10 minutes it reads the Mac's Screen Time history (about 4 weeks, as in training), lists the
 \emph{actually running} apps (\texttt{NSWorkspace}), and computes features with the same code
-as the offline experiments (\texttt{features.py}; we verified the refactored code reproduces our
-datasets exactly). It never touches the frontmost app, apps holding a sleep-prevention power
-assertion (playing audio or video, downloading, in a call; audio assertions are attributed to
-the app through \texttt{pmset}'s ``Created for PID''), apps launched less than 30 minutes ago, or
+as the offline experiments (\texttt{features.py}). It never touches the frontmost app, apps holding a sleep-prevention power
+assertion (playing audio or video, downloading, in a call), apps launched less than 30 minutes ago, or
 apps on an allowlist. It recommends quitting an app if its score is below $\tau$ and its
 average power over the past 24 hours (from the power log, in watts via the battery fit of
 Section~\ref{sec:exp}) is at least $e_{\min}=0.02$\,W, or if it is running but was not
-opened at all in that history; Section~\ref{sec:exp} shows why the floor uses 24 hours rather than the last few minutes. With \texttt{--quit} it calls \texttt{NSRunningApplication.terminate},
+opened at all in that history. With \texttt{--quit} it calls \texttt{NSRunningApplication.terminate},
 so apps with unsaved work prompt instead of losing it. We deploy the engineered logistic
 regression (best on Mac data, no PyTorch dependency), trained on both Macs pooled (pooling
 matched per-Mac training, Section~\ref{sec:exp}); its initial $\tau$ is fit on the Mac's held-out
-last week, and it then uses the rolling policy on its own logged predictions. It retrains itself
-weekly and can register itself to start at login (a per-user LaunchAgent; no admin rights).
+last week, and it then uses the rolling policy on its own logged predictions. It retrains weekly and can start at login.
 
 \section{Experiments}\label{sec:exp}
 \begin{table}[t]
@@ -252,7 +255,7 @@ GRU, $(K, \text{hidden})$ & (10, 32) & (10, 64) & \textbf{(30, 32)} & (30, 64) \
 \bottomrule
 \end{tabular}
 \caption{Dev-set hyperparameter selection on LSApp. On our Macs the selected settings were
-$C{=}0.01$, $\alpha{=}0.01$, trees $(.05, 63)$, and GRU $(10, 64)$ with features, $(30, 64)$ without.}
+$C{=}0.001$, $\alpha{=}10$, trees $(.05, 63)$, and GRU $(10, 32)$ with features, $(30, 32)$ without.}
 \label{tab:hp}
 \end{table}
 
@@ -377,9 +380,8 @@ dev window is under a day, so a per-user $\tau$ is noisy, and the share of users
 10\% regret doubles for the LR (2.8\% to 5.6\%) while fewer idle apps are closed. Rolling
 re-fitting has the same problem. On our Macs no policy reaches 5\%: the overshoot comes from the
 whole test period shifting, not from a per-user offset. A single global $\tau$ is the most
-reliable choice with the data we have. For a deployed tool, which accumulates weeks of its own
-outcomes, rolling re-fitting is still the only way to follow such drift, so the advisor uses it,
-but we could not show a benefit within our test windows.
+reliable choice with the data we have. The advisor still uses rolling re-fitting to follow drift over weeks, a
+benefit our test windows are too short to show.
 
 \textbf{Energy against the battery.} Power-log energy is an attribution, not a measurement, so
 we checked it on Mac~1, whose power log also samples the battery once a minute. In 29 half-hour
@@ -424,8 +426,8 @@ few minutes were usually just used, so regret more than doubles (7.8\% to 18.0\%
 energy comes in bursts (background syncs), so the last 10 minutes predict the next 10 poorly and
 savings nearly halve. A floor on the app's \emph{24-hour} average works better: at 0.02\,W it cuts
 regretted quits by 58\% (3.69 to 1.56 per hour) and flagged ones by 73\%, for 2 points of savings.
-Because it removes mostly low-energy quits that were rarely regretted, the regret \emph{rate} of
-what remains rises (7.8\% to 12.2\%) even though there are far fewer regretted quits per hour. The
+The regret \emph{rate} of what remains rises (7.8\% to 12.2\%) because the floor removes
+mostly cheap quits that were rarely regretted. The
 advisor uses this setting.
 
 \textbf{Cost.} Scoring one decision (about 10 open apps) takes 7\,ms for the engineered LR,
@@ -478,7 +480,9 @@ reduce those false positives (82.4\% to 80.3\% for apps idle under 5 minutes, 72
 the last-opened app) and misses fewer ordinary reuses (36.8\% to 35.8\%), while patterns (2) and (3)
 are unchanged or slightly worse; the trees, which
 also learn interactions, reduce pattern (1) further. Overall this is a small gain on LSApp and none
-on our small Mac dataset. For pattern (2) we planned notification and Dock-badge features, but
+on our small Mac dataset. We expected the GRU to clearly beat the engineered LR, since it sees
+every recent open; instead our features already carried most of that signal. The hardest errors
+(a session ending, a call coming in, a PDF opened from elsewhere) leave no trace in usage history. For pattern (2) we planned notification and Dock-badge features, but
 Screen Time recorded only 14 notification events on Mac~1 in four weeks, and badges would need a
 live logger running for weeks; we dropped this. Per-user calibration, aimed at users like those in
 pattern (3), hurt with our amounts of per-user data (Table~\ref{tab:calib}).
